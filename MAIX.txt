@@ -1,11 +1,15 @@
-MAIX — Complete AI &amp; Reinforcement Learning Guide (With Voice &amp; Interactive Labs) 
+MAIX — Premium AI, Reinforcement Learning &amp; Voice Audio Academy 
 
  
  
  
  
  
- MAIX · 56 Chapters 
+ 
+ ☰ Chapters 
+ MAIX · AI Academy 
+ 
+ 
  
  
  
@@ -14,42 +18,67 @@ MAIX — Complete AI &amp; Reinforcement Learning Guide (With Voice &amp; Intera
  🔬 Serious 
  
  
- 0.85x Voice 
- 1.0x Voice 
- 1.25x Voice 
+ 🎨 Indigo 
+ 🌸 Pink 
+ 🌿 Emerald 
  
- ⏹ Stop Audio 
- 0/56 Completed 
+ 
+ A- 
+ A 
+ A+ 
+ 
+ 
+ 0.85x 
+ 1.0x 
+ 1.25x 
+ 
+ ⏹ Stop 
+ 0/56 (0%) 
  
  
  
 
  
  MAIX 
- Master Artificial Intelligence &amp; Reinforcement Learning — from zero to DQN, PPO, RLHF &amp; Voice AI, with interactive labs and spoken audio lessons. 
+ The complete interactive academy for Artificial Intelligence &amp; Reinforcement Learning — from zero intuition to DQN, PPO, RLHF, GRPO, and Voice AI. 
  
  📚 56 Chapters 
- 🎮 Live RL Q-Learning Simulator 
+ ⚡ Live Neuron Simulator 
+ 🎮 5×5 Q-Learning Studio 
  🔊 Voice Audio Lessons 
- 🔬 Serious Math + 🐣 Baby Intuition 
- 📱 Phone &amp; Laptop Ready 
+ 🧪 Built-in Mastery Quiz 
  
  
- 🎮 Try Live RL Simulator 
- 🎙️ Open Voice &amp; Audio Lab 
- 🧠 Serious RL Deep Dive (CH 51–55) 
+ 🎮 Launch RL Studio 
+ ⚡ Try Neuron Lab 
+ 🎙️ Voice &amp; Quiz Lab 
  
+ 
+
+ 
+ 
+ Curriculum (56 Chapters) 
+ CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
  
 
  
  
  All (56) 
  🐣 Foundations 
- 🧠 Neural Nets &amp; Deep Learning 
+ 🧠 Neural Nets 
  🤖 Reinforcement Learning 
- 🎙️ Voice &amp; Audio AI 
+ 🎙️ Voice &amp; Audio 
  🐍 Python &amp; sklearn 
  📖 Glossary 
+ 
+
+ 
+ 
+ 📝 Personal Study Notes (Saved Locally) 
+ Press / to search · Esc to stop voice 
+ 
+ 
+ 
  
 
  
@@ -58,7 +87,7 @@ MAIX — Complete AI &amp; Reinforcement Learning Guide (With Voice &amp; Intera
  Click any chapter or use 🔊 Listen on any card 
  
  
- CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound Lab CH50 Full Glossary 
+ CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
  
  
 
@@ -407,6 +436,29 @@ model. fit (X, y)
  print (model.coefs_[ 0 ].shape) # (26, 64) layer 1 
  print (model.coefs_[ 1 ].shape) # (64, 32) layer 2 
  print (model.coefs_[ 2 ].shape) # (32, N) output layer 
+ 
+
+ 
+ 
+ ⚡ Live Neuron &amp; Forward-Pass Playground Slide inputs and weights to watch a real neuron compute z = w1·x1 + w2·x2 + b and apply ReLU / Sigmoid! 
+ ↺ Reset 
+ 
+ 
+ 
+ Input x₁: 0.80 
+ Weight w₁: 1.20 
+ Input x₂: -0.40 
+ Weight w₂: 0.90 
+ Bias b: 0.10 
+ 
+ 
+ Raw Sum (z) 0.70 
+ ReLU max(0, z) 0.70 
+ Sigmoid σ(z) 66.8% 
+ 
+ 
+ 
+ 
  
  
  CH 22 
@@ -802,34 +854,43 @@ Q[state][action] = current_q + alpha * td_error
 
  
  
- 🎮 Interactive RL Q-Learning Playground (5×5 GridWorld) Watch the AI learn to avoid walls/traps and reach 🏆 (+10) using the Bellman Equation! 
+ 🎮 Interactive RL Q-Learning Studio (5×5 GridWorld) Watch heat-mapped Q-values, policy arrows, and live reward curves as the agent learns! 
+ 
+ 
+ 🗺️ Classic Maze 
+ 🌋 Cliff Walk 
+ 🚪 Double Gate 
  
  ⏭ 1 Step 
  ▶ Auto Train 
- ⚡ Train 200 Episodes 
+ ⚡ Train 250 Episodes 
  ↺ Reset 
  
  
  
  
  
- 🤖 Agent &nbsp;|&nbsp; 🏆 Goal (+10) &nbsp;|&nbsp; 🔥 Trap (-5) &nbsp;|&nbsp; 🧱 Wall (-1) &nbsp;|&nbsp; Step (-0.1) 
+ 🤖 Agent · 🏆 Goal (+10) · 🔥 Trap (-5) · 🧱 Wall (-1) · Step (-0.1) 
+ 
  
  
  Episode: 0 
- Total Reward: 0.0 
+ Current Return: 0.0 
  Epsilon (Explore): 0.80 
- Wins: 0 
+ Wins / Win Rate: 0 (0%) 
  Learning Rate α: 0.20 
  
  
  Discount γ: 0.90 
  
  
+ Explore ε: 0.80 
  
- 🔊 Sound Effects &amp; Voice Tips
  
- Click 1 Step or Auto Train to see the agent's Bellman update live! 
+ 
+ 🔊 Reward Sound Effects
+ 
+ Click 1 Step or Auto Train to watch the Bellman update live! 
  
  
  
@@ -984,7 +1045,7 @@ Markov Decision Processes (MDP) &amp; Value Functions
 
  🔊 Listen ✓ Done 
  🐣 Simple Version 
- An MDP is just the formal rulebook of a Reinforcement Learning game. It says: "Where you go next depends only on where you are right now and what action you pick — not your whole past." 
+ An MDP is the formal rulebook of a Reinforcement Learning game. It says: "Where you go next depends only on where you are right now and what action you pick — not your whole past." 
  Inside this game, the AI tracks two scoreboards: V(s) (how good is it to be in this room?) and Q(s, a) (how good is it to take this specific door from this room?). 
  
  🔬 Real Version 
@@ -1136,13 +1197,13 @@ Multi-Agent RL &amp; Self-Play
  
 
 ========================================
-Voice &amp; Audio AI + Interactive Sound Lab
+Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab
 ========================================
 
  🔊 Listen ✓ Done 
  🐣 Simple Version 
  Sound is just air vibrating fast. To teach AI to hear speech or music, we turn vibrations into a Spectrogram (a heat-map picture of frequencies over time) and feed it to a Neural Network! 
- Use the Interactive Voice &amp; Audio Lab below to hear real spoken AI lessons and see live sound waves &amp; frequency bars in action. 
+ Use the Interactive Voice &amp; Audio Lab below to hear 6 spoken AI &amp; RL lessons, visualize live sound waves + frequency bars, and test yourself with the quick AI &amp; RL Quiz! 
  
  🔬 Real Version 
  Modern speech AI (Whisper, Wav2Vec2, TTS) follows a 4-stage pipeline: 
@@ -1158,30 +1219,16 @@ Voice &amp; Audio AI + Interactive Sound Lab
  ⏹ Stop Voice 
  
  
- 
- Lesson 1 · Basics 
- What Is a Neural Network? 
- 30s spoken intuition 
- 
- 
- Lesson 2 · Learning 
- How Backpropagation Fixes Mistakes 
- 30s spoken intuition 
- 
- 
- Lesson 3 · RL Core 
- State, Action, Reward &amp; Q-Learning 
- 35s spoken intuition 
- 
- 
- Lesson 4 · Modern RL 
- How PPO &amp; RLHF Train ChatGPT 
- 35s spoken intuition 
- 
+ Lesson 1 · Basics What Is a Neural Network? Spoken intuition 
+ Lesson 2 · Learning How Backpropagation Works Spoken intuition 
+ Lesson 3 · RL Core State, Action, Reward &amp; Q-Table Spoken intuition 
+ Lesson 4 · Deep RL DQN &amp; Replay Buffers Spoken intuition 
+ Lesson 5 · Modern RL PPO, RLHF &amp; GRPO Reasoning Spoken intuition 
+ Lesson 6 · Audio AI How AI Hears Spectrograms Spoken intuition 
  
  Click any lesson above to hear a clear voice explanation with live transcript here. 
  
- 🎹 Live Audio Tone &amp; Frequency Visualizer (How AI Sees Sound) 
+ 🎹 Live Audio Waveform &amp; Frequency Spectrum Visualizer 
  
  
  🔈 220 Hz Low 
@@ -1189,7 +1236,14 @@ Voice &amp; Audio AI + Interactive Sound Lab
  ✨ 880 Hz Harmonic 
  🏆 RL +10 Reward Chime 
  💥 RL -1 Wall Buzz 
- Click a sound button to visualize its waveform 
+ Click a sound button to visualize waveform + spectrum 
+ 
+ 
+ 
+ 
+ 
+ 🧪 Quick AI &amp; RL Mastery Quiz Test your understanding with instant explanations &amp; optional voice feedback. 
+ Score: 0 / 6 
  
  
  
@@ -1209,7 +1263,9 @@ Full Glossary
 
  
  MAIX 
- The Complete Guide to AI, Reinforcement Learning &amp; Voice AI 
- 56 Chapters · Live RL Simulator · Voice Audio Examples · Simple + Serious Modes 
+ The Complete AI, Reinforcement Learning &amp; Voice Audio Academy 
+ 56 Chapters · Live Neuron &amp; RL Studios · Voice Audio Examples · Mastery Quiz 
+ 
+ 
  
  ↑

@@ -3,118 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAIX — Complete AI &amp; Reinforcement Learning Guide (With Voice &amp; Interactive Labs)</title>
+<title>MAIX — Premium AI, Reinforcement Learning &amp; Voice Audio Academy</title>
 <style>
-:root{--bg:#0b0e14;--surface:#131722;--card:#1a2030;--border:#283148;
-  --accent:#4f8ef7;--accent2:#a78bfa;--accent3:#34d399;--warn:#fbbf24;--pink:#f472b6;
-  --text:#e2e8f0;--muted:#94a3b8;--code-bg:#080b10;}
+:root{--bg:#090b12;--surface:#111522;--card:#181e30;--border:rgba(255,255,255,.08);
+  --accent:#6366f1;--accent2:#a855f7;--accent3:#10b981;--warn:#f59e0b;--pink:#ec4899;
+  --text:#f1f5f9;--muted:#94a3b8;--code-bg:#06080f;}
+body.theme-pink{--accent:#ec4899;--accent2:#f472b6;}
+body.theme-emerald{--accent:#10b981;--accent2:#34d399;}
+body.fs-sm{font-size:14px;}
+body.fs-lg{font-size:18px;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.72;}
-.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#4f8ef7,#a78bfa,#34d399);z-index:999;transition:width .1s;}
-.topbar{position:sticky;top:0;z-index:200;background:rgba(11,14,20,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 16px;}
-.topbar-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
-.brand{font-weight:900;font-size:18px;letter-spacing:-0.5px;background:linear-gradient(135deg,#4f8ef7,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
-.search-box{flex:1;min-width:180px;max-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 12px;color:var(--text);font-size:13px;outline:none;}
-.search-box:focus{border-color:var(--accent);}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.72;overflow-x:hidden;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px;}
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));z-index:999;transition:width .1s;}
+.topbar{position:sticky;top:0;z-index:200;background:rgba(9,11,18,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 18px;}
+.topbar-inner{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+.brand-wrap{display:flex;align-items:center;gap:10px;}
+.brand{font-weight:900;font-size:19px;letter-spacing:-0.6px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+.search-box{flex:1;min-width:170px;max-width:290px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 12px;color:var(--text);font-size:13px;outline:none;transition:.15s;}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.18);}
 .controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:2px;}
-.seg button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:2px;}
+.seg button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;cursor:pointer;transition:.15s;}
 .seg button.active{background:var(--accent);color:#fff;}
-.btn,.btn-mini{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
-.btn:hover,.btn-mini:hover{border-color:var(--accent);color:#fff;}
-.btn-accent{background:linear-gradient(135deg,#4f8ef7,#7c3aed);border-color:transparent;color:#fff;}
+.btn,.btn-mini{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.btn:hover,.btn-mini:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px);}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3);}
 .btn-ghost{background:transparent;}
 .btn-sm{padding:6px 10px;font-size:12px;}
 .btn-mini{padding:4px 9px;font-size:11px;border-radius:7px;}
-.done-btn.is-done{background:rgba(52,211,153,.18);border-color:var(--accent3);color:var(--accent3);}
-.listen-btn.playing{background:rgba(244,114,182,.2);border-color:var(--pink);color:var(--pink);}
-.hero{background:linear-gradient(135deg,#0b0e14 0%,#19123c 50%,#0c1b2c 100%);padding:56px 20px 44px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 45%,rgba(79,142,247,.15),transparent 60%),radial-gradient(ellipse at 70% 55%,rgba(167,139,250,.12),transparent 60%);}
-.logo{font-size:clamp(52px,11vw,92px);font-weight:900;letter-spacing:-3px;background:linear-gradient(135deg,#4f8ef7,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;line-height:1;margin-bottom:12px;}
-.tagline{font-size:clamp(15px,2.8vw,19px);color:#cbd5e1;max-width:600px;margin:0 auto 20px;position:relative;}
-.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative;margin-bottom:18px;}
-.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 14px;font-size:12px;color:#cbd5e1;}
-.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px;}
-.cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px;}
+.done-btn.is-done{background:rgba(16,185,129,.18);border-color:var(--accent3);color:var(--accent3);}
+.listen-btn.playing{background:rgba(236,72,153,.2);border-color:var(--pink);color:var(--pink);}
+.layout{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;padding:0 16px;}
+.sidebar{position:sticky;top:64px;height:calc(100vh - 76px);overflow-y:auto;padding:16px 10px;border-right:1px solid var(--border);}
+.sb-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:8px 8px 10px;}
+.sb-link{display:block;color:var(--muted);text-decoration:none;font-size:12.5px;padding:5px 8px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.12s;}
+.sb-link:hover,.sb-link.active{background:var(--card);color:#fff;}
+.sb-link span{color:var(--accent);font-weight:700;margin-right:6px;font-size:10.5px;}
+.menu-toggle{display:none;}
+.main-col{min-width:0;padding-bottom:40px;}
+.hero{background:radial-gradient(ellipse at 25% 20%,rgba(99,102,241,.2),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(168,85,247,.16),transparent 55%),linear-gradient(135deg,#090b12,#14172a);padding:54px 24px 42px;text-align:center;border-bottom:1px solid var(--border);}
+.logo{font-size:clamp(54px,10vw,92px);font-weight:900;letter-spacing:-3px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:12px;}
+.tagline{font-size:clamp(15px,2.5vw,19px);color:#cbd5e1;max-width:640px;margin:0 auto 20px;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px;}
+.badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:5px 14px;font-size:12px;color:#cbd5e1;}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px;}
 .cat-pill{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;}
 .cat-pill.active,.cat-pill:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
-.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin:20px 0 32px;}
-.toc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
-.toc h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);}
-.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px;}
-.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:5px 8px;border-radius:6px;transition:all .15s;}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:16px 0 28px;}
+.toc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.toc h2{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px;}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:5px 8px;border-radius:6px;transition:.12s;}
 .toc a:hover{background:var(--card);color:var(--accent);}
 .toc a span{color:var(--accent);font-weight:700;margin-right:6px;font-size:11px;}
-.chapter{border-top:1px solid var(--border);padding:38px 0;}
-.ch-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
-.ch-num{background:linear-gradient(135deg,#4f8ef7,#a78bfa);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;border-radius:8px;padding:5px 10px;white-space:nowrap;flex-shrink:0;}
-.ch-title{font-size:clamp(20px,3.6vw,26px);font-weight:800;color:var(--text);line-height:1.25;flex:1;min-width:200px;}
+.chapter{border-top:1px solid var(--border);padding:34px 0;}
+.ch-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.ch-num{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;border-radius:8px;padding:5px 10px;white-space:nowrap;}
+.ch-title{font-size:clamp(20px,3.2vw,26px);font-weight:800;color:var(--text);line-height:1.25;flex:1;min-width:200px;}
 .ch-actions{display:flex;gap:6px;align-items:center;}
 .simple-block,.real-block{border-radius:14px;padding:18px 20px;margin:14px 0;}
-.simple-block{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.22);}
+.simple-block{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.22);}
 .simple-block .label{color:var(--accent3);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
-.real-block{background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.22);}
+.real-block{background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.22);}
 .real-block .label{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
 body.mode-simple .real-block{display:none;}
 body.mode-real .simple-block{display:none;}
-pre{position:relative;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:'Fira Code','Cascadia Code',monospace;font-size:13px;line-height:1.75;margin:14px 0;}
+pre{position:relative;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono','Fira Code',monospace;font-size:13px;line-height:1.75;margin:14px 0;}
 .copy-btn{position:absolute;top:8px;right:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 8px;border-radius:6px;cursor:pointer;}
 .copy-btn:hover{color:#fff;border-color:var(--accent);}
 code{color:#93c5fd}
-.cm{color:#64748b}.cs{color:#86efac}.ck{color:#a78bfa}.cn{color:#fbbf24}.cf{color:#f472b6}
-.formula{background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(79,142,247,.12));border:1px solid rgba(167,139,250,.35);border-radius:12px;padding:18px;margin:16px 0;font-family:'Fira Code',monospace;font-size:14px;text-align:center;color:#e2e8f0;overflow-x:auto;}
+.cm{color:#64748b}.cs{color:#86efac}.ck{color:#c084fc}.cn{color:#fbbf24}.cf{color:#f472b6}
+.formula{background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(99,102,241,.12));border:1px solid rgba(168,85,247,.32);border-radius:12px;padding:18px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:14px;text-align:center;color:#e2e8f0;overflow-x:auto;}
 .formula-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;font-family:sans-serif;font-weight:700;}
 .tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
 .tbl th{background:var(--card);color:var(--accent);padding:10px 12px;text-align:left;border:1px solid var(--border);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
 .tbl td{padding:9px 12px;border:1px solid var(--border);vertical-align:top;}
 .tbl tr:nth-child(even) td{background:rgba(255,255,255,.02)}
-.callout{border-left:3px solid var(--warn);background:rgba(251,191,36,.07);border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:14px;color:#fde68a;}
-.tip{border-color:var(--accent3);background:rgba(52,211,153,.07);color:#a7f3d0}
-.info{border-color:var(--accent);background:rgba(79,142,247,.07);color:#bfdbfe}
-.warn{border-color:var(--warn);background:rgba(251,191,36,.07);color:#fde68a}
+.callout{border-left:3px solid var(--warn);background:rgba(245,158,11,.08);border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:14px;color:#fde68a;}
+.tip{border-color:var(--accent3);background:rgba(16,185,129,.08);color:#a7f3d0}
+.info{border-color:var(--accent);background:rgba(99,102,241,.08);color:#c7d2fe}
+.warn{border-color:var(--warn);background:rgba(245,158,11,.08);color:#fde68a}
 .steps{list-style:none;margin:12px 0;}
 .steps li{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;}
 .steps li:last-child{border:none}
 .step-n{background:var(--accent);color:#fff;min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px;}
-.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:16px;}
-.gloss-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px;}
+.gloss-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;}
 .gloss-term{font-weight:800;color:var(--accent2);font-size:14px;margin-bottom:4px;}
 .gloss-def{font-size:13px;color:var(--muted)}
-.analogy{background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.24);border-radius:12px;padding:16px 20px;margin:14px 0;}
+.analogy{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);border-radius:12px;padding:16px 20px;margin:14px 0;}
 .analogy-label{font-size:11px;letter-spacing:2px;color:var(--accent2);font-weight:800;text-transform:uppercase;margin-bottom:8px;}
-.lab-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:20px 0;}
+.lab-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:20px 0;box-shadow:0 10px 30px rgba(0,0,0,.25);}
 .lab-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.nn-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+.nn-outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.nn-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:4px;}
+.nn-card span{font-size:11px;color:var(--muted);}
+.nn-card strong{font-size:20px;}
+.nn-bar-wrap{grid-column:1/-1;height:10px;background:var(--code-bg);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.nn-bar{height:100%;width:67%;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .15s;}
 .rl-grid-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;}
 .rl-grid{display:grid;grid-template-columns:repeat(5,62px);gap:6px;}
-.rl-cell{width:62px;height:62px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;position:relative;}
-.rl-cell.agent{border:2px solid var(--accent);box-shadow:0 0 12px rgba(79,142,247,.45);}
-.rl-cell.goal{background:rgba(52,211,153,.15);border-color:var(--accent3);}
-.rl-cell.trap{background:rgba(244,114,182,.15);border-color:var(--pink);}
-.rl-cell.wall{background:#0f131d;opacity:.65;}
-.rl-q{font-size:10px;color:#94a3b8;font-family:monospace;margin-top:2px;}
-.rl-legend{font-size:12px;color:var(--muted);margin-top:10px;}
+.rl-cell{width:62px;height:62px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:.12s;}
+.rl-cell.agent{border:2px solid #fff;box-shadow:0 0 14px rgba(99,102,241,.65);}
+.rl-cell.goal{background:rgba(16,185,129,.22);border-color:var(--accent3);}
+.rl-cell.trap{background:rgba(236,72,153,.2);border-color:var(--pink);}
+.rl-cell.wall{background:#090c14;opacity:.7;}
+.rl-q{font-size:10px;color:#cbd5e1;font-family:monospace;margin-top:2px;}
+.rl-legend{font-size:12px;color:var(--muted);margin-top:8px;}
 .rl-stats{display:flex;flex-direction:column;gap:8px;font-size:13px;}
 .stat-row{display:flex;justify-content:space-between;background:var(--card);padding:6px 10px;border-radius:8px;border:1px solid var(--border);}
 .slider-lbl{font-size:12px;color:var(--muted);display:block;}
 .slider-lbl input[type=range]{width:100%;accent-color:var(--accent);}
-.rl-thought{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;color:#cbd5e1;min-height:52px;}
-.voice-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0;}
+.rl-thought{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;color:#cbd5e1;min-height:50px;}
+.voice-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin:12px 0;}
 .voice-card{text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:.15s;}
-.voice-card:hover,.voice-card.active{border-color:var(--pink);background:rgba(244,114,182,.09);}
+.voice-card:hover,.voice-card.active{border-color:var(--pink);background:rgba(236,72,153,.1);}
 .vc-tag{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--pink);letter-spacing:1px;}
 .transcript-box{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:#e2e8f0;line-height:1.65;}
 .audio-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
 .muted-txt{font-size:12px;color:var(--muted);}
-#audio-canvas{width:100%;height:120px;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;display:block;}
-.back-top{position:fixed;bottom:24px;right:20px;background:var(--accent);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;box-shadow:0 4px 20px rgba(79,142,247,.4);opacity:.9;z-index:99;}
+canvas{width:100%;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;display:block;}
+.quiz-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.quiz-opt{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;font-size:13px;}
+.quiz-opt.ok{background:rgba(16,185,129,.2);border-color:var(--accent3);color:#a7f3d0;}
+.quiz-opt.bad{background:rgba(239,68,68,.2);border-color:#ef4444;color:#fecaca;}
+.notes-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;}
+.notes-input{width:100%;min-height:64px;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-family:inherit;font-size:13px;margin-top:8px;}
+.notes-preview{margin-top:8px;padding:10px;background:var(--code-bg);border-radius:8px;font-size:13px;color:var(--muted);white-space:pre-wrap;}
+.back-top{position:fixed;bottom:24px;right:20px;background:var(--accent);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;box-shadow:0 4px 20px rgba(99,102,241,.45);opacity:.92;z-index:99;}
 footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px;}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr;}
+  .menu-toggle{display:inline-flex;}
+  .sidebar{position:fixed;left:-290px;top:56px;width:270px;background:var(--bg);z-index:190;transition:left .2s;box-shadow:8px 0 30px rgba(0,0,0,.6);}
+  .sidebar.open{left:0;}
+}
 @media(max-width:700px){
-  .rl-grid-wrap{grid-template-columns:1fr;}
+  .nn-wrap,.rl-grid-wrap,.quiz-opts{grid-template-columns:1fr;}
   .rl-grid{grid-template-columns:repeat(5,52px);}
   .rl-cell{width:52px;height:52px;}
-  .topbar-inner{gap:8px;}
 }
 </style>
 </head>
@@ -122,64 +155,93 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
 <div class="progress-bar" id="progress-bar"></div>
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="#top" class="brand">MAIX · 56 Chapters</a>
-    <input type="search" id="search-input" class="search-box" placeholder="Search AI, RL, Bellman, PPO, Python..." oninput="filterContent()">
+    <div class="brand-wrap">
+      <button class="btn btn-sm menu-toggle" onclick="toggleDrawer()">☰ Chapters</button>
+      <a href="#top" class="brand">MAIX · AI Academy</a>
+    </div>
+    <input type="search" id="search-input" class="search-box" placeholder="Search 56 chapters (press /)..." oninput="filterContent()">
+    <span id="search-count" class="muted-txt"></span>
     <div class="controls">
       <div class="seg" id="mode-seg">
         <button class="active" onclick="setMode('both', this)">Both</button>
         <button onclick="setMode('simple', this)">🐣 Simple</button>
         <button onclick="setMode('real', this)">🔬 Serious</button>
       </div>
-      <select id="voice-rate" class="btn btn-sm" title="Voice Narration Speed">
-        <option value="0.85">0.85x Voice</option>
-        <option value="1.0" selected>1.0x Voice</option>
-        <option value="1.25">1.25x Voice</option>
+      <select class="btn btn-sm" onchange="setTheme(this.value)" title="Accent Theme">
+        <option value="indigo">🎨 Indigo</option>
+        <option value="pink">🌸 Pink</option>
+        <option value="emerald">🌿 Emerald</option>
       </select>
-      <button class="btn btn-sm btn-ghost" onclick="stopSpeech()">⏹ Stop Audio</button>
-      <span id="progress-label" class="muted-txt">0/56 Completed</span>
+      <select class="btn btn-sm" onchange="setFontSize(this.value)" title="Text Size">
+        <option value="sm">A-</option>
+        <option value="md" selected>A</option>
+        <option value="lg">A+</option>
+      </select>
+      <select id="voice-rate" class="btn btn-sm" title="Voice Speed">
+        <option value="0.85">0.85x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+      </select>
+      <button class="btn btn-sm btn-ghost" onclick="stopSpeech()">⏹ Stop</button>
+      <span id="progress-label" class="muted-txt">0/56 (0%)</span>
     </div>
   </div>
 </header>
 
 <div class="hero">
   <div class="logo">MAIX</div>
-  <p class="tagline">Master Artificial Intelligence &amp; Reinforcement Learning — from zero to DQN, PPO, RLHF &amp; Voice AI, with interactive labs and spoken audio lessons.</p>
+  <p class="tagline">The complete interactive academy for Artificial Intelligence &amp; Reinforcement Learning — from zero intuition to DQN, PPO, RLHF, GRPO, and Voice AI.</p>
   <div class="badges">
     <span class="badge">📚 56 Chapters</span>
-    <span class="badge">🎮 Live RL Q-Learning Simulator</span>
+    <span class="badge">⚡ Live Neuron Simulator</span>
+    <span class="badge">🎮 5×5 Q-Learning Studio</span>
     <span class="badge">🔊 Voice Audio Lessons</span>
-    <span class="badge">🔬 Serious Math + 🐣 Baby Intuition</span>
-    <span class="badge">📱 Phone &amp; Laptop Ready</span>
+    <span class="badge">🧪 Built-in Mastery Quiz</span>
   </div>
   <div class="hero-cta">
-    <a href="#rl-playground" class="btn btn-accent">🎮 Try Live RL Simulator</a>
-    <a href="#ch56" class="btn">🎙️ Open Voice &amp; Audio Lab</a>
-    <a href="#ch51" class="btn">🧠 Serious RL Deep Dive (CH 51–55)</a>
+    <a href="#rl-playground" class="btn btn-accent">🎮 Launch RL Studio</a>
+    <a href="#nn-playground" class="btn">⚡ Try Neuron Lab</a>
+    <a href="#ch56" class="btn">🎙️ Voice &amp; Quiz Lab</a>
   </div>
 </div>
 
-<div class="wrap">
-  <div class="cat-bar">
-    <button class="cat-pill active" onclick="setCategory('all', this)">All (56)</button>
-    <button class="cat-pill" onclick="setCategory('foundations', this)">🐣 Foundations</button>
-    <button class="cat-pill" onclick="setCategory('neural', this)">🧠 Neural Nets &amp; Deep Learning</button>
-    <button class="cat-pill" onclick="setCategory('rl', this)">🤖 Reinforcement Learning</button>
-    <button class="cat-pill" onclick="setCategory('audio', this)">🎙️ Voice &amp; Audio AI</button>
-    <button class="cat-pill" onclick="setCategory('code', this)">🐍 Python &amp; sklearn</button>
-    <button class="cat-pill" onclick="setCategory('glossary', this)">📖 Glossary</button>
-  </div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-title">Curriculum (56 Chapters)</div>
+    <a href="#ch01" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH01</span>What Is a Computer?</a><a href="#ch02" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH02</span>What Is Code?</a><a href="#ch03" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH03</span>What Is Data?</a><a href="#ch04" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH04</span>What Is Artificial Intelligence?</a><a href="#ch05" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH05</span>Normal Code vs AI Code</a><a href="#ch06" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH06</span>Types of AI</a><a href="#ch07" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH07</span>Supervised Learning</a><a href="#ch08" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH08</span>Unsupervised Learning</a><a href="#ch09" class="sb-link" data-cat="foundations" onclick="closeDrawer()"><span>CH09</span>Reinforcement Learning (Intro)</a><a href="#ch10" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH10</span>What Is a Blank Model?</a><a href="#ch11" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH11</span>What Are Weights?</a><a href="#ch12" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH12</span>What Are Biases?</a><a href="#ch13" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH13</span>Training Data: X and Y</a><a href="#ch14" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH14</span>What Is a Label?</a><a href="#ch15" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH15</span>What Is Training?</a><a href="#ch16" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH16</span>What Is an Epoch?</a><a href="#ch17" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH17</span>What Is a Loss Function?</a><a href="#ch18" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH18</span>What Is a Learning Rate?</a><a href="#ch19" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH19</span>What Is a Neuron?</a><a href="#ch20" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH20</span>What Are Layers?</a><a href="#ch21" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH21</span>What Is a Neural Network?</a><a href="#ch22" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH22</span>The Forward Pass</a><a href="#ch23" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH23</span>What Does AI Think Before Answering?</a><a href="#ch24" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH24</span>How AI Makes a Decision</a><a href="#ch25" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH25</span>What Is ReLU?</a><a href="#ch26" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH26</span>What Is Softmax?</a><a href="#ch27" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH27</span>What Is Backpropagation?</a><a href="#ch28" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH28</span>AI Learning from Numbers</a><a href="#ch29" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH29</span>AI Learning from Text</a><a href="#ch30" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH30</span>AI Learning from Images</a><a href="#ch31" class="sb-link" data-cat="audio" onclick="closeDrawer()"><span>CH31</span>AI Learning from Audio</a><a href="#ch32" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH32</span>What Is Overfitting?</a><a href="#ch33" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH33</span>What Is Underfitting?</a><a href="#ch34" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH34</span>Dataset Splits</a><a href="#ch35" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH35</span>Normalisation and Scaling</a><a href="#ch36" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH36</span>What Is a CNN?</a><a href="#ch37" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH37</span>What Is an RNN?</a><a href="#ch38" class="sb-link" data-cat="neural" onclick="closeDrawer()"><span>CH38</span>What Is a Transformer?</a><a href="#ch39" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH39</span>Reinforcement Learning Deep Dive</a><a href="#ch40" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH40</span>State, Action, Reward</a><a href="#ch41" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH41</span>What Is a Q-Table?</a><a href="#ch42" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH42</span>The Bellman Equation</a><a href="#ch43" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH43</span>Applying RL Step by Step</a><a href="#ch44" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH44</span>Epsilon-Greedy Strategy</a><a href="#ch45" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH45</span>What Does the RL Agent Think?</a><a href="#ch46" class="sb-link" data-cat="code" onclick="closeDrawer()"><span>CH46</span>Python Crash Course</a><a href="#ch47" class="sb-link" data-cat="code" onclick="closeDrawer()"><span>CH47</span>Tkinter: Windows and Buttons</a><a href="#ch48" class="sb-link" data-cat="code" onclick="closeDrawer()"><span>CH48</span>sklearn AI Toolkit</a><a href="#ch49" class="sb-link" data-cat="code" onclick="closeDrawer()"><span>CH49</span>Every AI Function Explained</a><a href="#ch51" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH51</span>Markov Decision Processes (MDP) &amp; Value Functions</a><a href="#ch52" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH52</span>Deep Q-Networks (DQN) &amp; Replay Buffers</a><a href="#ch53" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH53</span>Policy Gradients, Actor-Critic &amp; PPO</a><a href="#ch54" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH54</span>RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn)</a><a href="#ch55" class="sb-link" data-cat="rl" onclick="closeDrawer()"><span>CH55</span>Multi-Agent RL &amp; Self-Play</a><a href="#ch56" class="sb-link" data-cat="audio" onclick="closeDrawer()"><span>CH56</span>Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab</a><a href="#ch50" class="sb-link" data-cat="glossary" onclick="closeDrawer()"><span>CH50</span>Full Glossary</a>
+  </aside>
 
-  <div class="toc" id="top">
-    <div class="toc-top">
-      <h2>Table of Contents — 56 Chapters</h2>
-      <span class="muted-txt">Click any chapter or use 🔊 Listen on any card</span>
+  <main class="main-col">
+    <div class="cat-bar">
+      <button class="cat-pill active" onclick="setCategory('all', this)">All (56)</button>
+      <button class="cat-pill" onclick="setCategory('foundations', this)">🐣 Foundations</button>
+      <button class="cat-pill" onclick="setCategory('neural', this)">🧠 Neural Nets</button>
+      <button class="cat-pill" onclick="setCategory('rl', this)">🤖 Reinforcement Learning</button>
+      <button class="cat-pill" onclick="setCategory('audio', this)">🎙️ Voice &amp; Audio</button>
+      <button class="cat-pill" onclick="setCategory('code', this)">🐍 Python &amp; sklearn</button>
+      <button class="cat-pill" onclick="setCategory('glossary', this)">📖 Glossary</button>
     </div>
-    <div class="toc-grid">
-      <a href="#ch01" data-cat="foundations"><span>CH01</span>What Is a Computer?</a><a href="#ch02" data-cat="foundations"><span>CH02</span>What Is Code?</a><a href="#ch03" data-cat="foundations"><span>CH03</span>What Is Data?</a><a href="#ch04" data-cat="foundations"><span>CH04</span>What Is Artificial Intelligence?</a><a href="#ch05" data-cat="foundations"><span>CH05</span>Normal Code vs AI Code</a><a href="#ch06" data-cat="foundations"><span>CH06</span>Types of AI</a><a href="#ch07" data-cat="foundations"><span>CH07</span>Supervised Learning</a><a href="#ch08" data-cat="foundations"><span>CH08</span>Unsupervised Learning</a><a href="#ch09" data-cat="foundations"><span>CH09</span>Reinforcement Learning (Intro)</a><a href="#ch10" data-cat="neural"><span>CH10</span>What Is a Blank Model?</a><a href="#ch11" data-cat="neural"><span>CH11</span>What Are Weights?</a><a href="#ch12" data-cat="neural"><span>CH12</span>What Are Biases?</a><a href="#ch13" data-cat="neural"><span>CH13</span>Training Data: X and Y</a><a href="#ch14" data-cat="neural"><span>CH14</span>What Is a Label?</a><a href="#ch15" data-cat="neural"><span>CH15</span>What Is Training?</a><a href="#ch16" data-cat="neural"><span>CH16</span>What Is an Epoch?</a><a href="#ch17" data-cat="neural"><span>CH17</span>What Is a Loss Function?</a><a href="#ch18" data-cat="neural"><span>CH18</span>What Is a Learning Rate?</a><a href="#ch19" data-cat="neural"><span>CH19</span>What Is a Neuron?</a><a href="#ch20" data-cat="neural"><span>CH20</span>What Are Layers?</a><a href="#ch21" data-cat="neural"><span>CH21</span>What Is a Neural Network?</a><a href="#ch22" data-cat="neural"><span>CH22</span>The Forward Pass</a><a href="#ch23" data-cat="neural"><span>CH23</span>What Does AI Think Before Answering?</a><a href="#ch24" data-cat="neural"><span>CH24</span>How AI Makes a Decision</a><a href="#ch25" data-cat="neural"><span>CH25</span>What Is ReLU?</a><a href="#ch26" data-cat="neural"><span>CH26</span>What Is Softmax?</a><a href="#ch27" data-cat="neural"><span>CH27</span>What Is Backpropagation?</a><a href="#ch28" data-cat="neural"><span>CH28</span>AI Learning from Numbers</a><a href="#ch29" data-cat="neural"><span>CH29</span>AI Learning from Text</a><a href="#ch30" data-cat="neural"><span>CH30</span>AI Learning from Images</a><a href="#ch31" data-cat="audio"><span>CH31</span>AI Learning from Audio</a><a href="#ch32" data-cat="neural"><span>CH32</span>What Is Overfitting?</a><a href="#ch33" data-cat="neural"><span>CH33</span>What Is Underfitting?</a><a href="#ch34" data-cat="neural"><span>CH34</span>Dataset Splits</a><a href="#ch35" data-cat="neural"><span>CH35</span>Normalisation and Scaling</a><a href="#ch36" data-cat="neural"><span>CH36</span>What Is a CNN?</a><a href="#ch37" data-cat="neural"><span>CH37</span>What Is an RNN?</a><a href="#ch38" data-cat="neural"><span>CH38</span>What Is a Transformer?</a><a href="#ch39" data-cat="rl"><span>CH39</span>Reinforcement Learning Deep Dive</a><a href="#ch40" data-cat="rl"><span>CH40</span>State, Action, Reward</a><a href="#ch41" data-cat="rl"><span>CH41</span>What Is a Q-Table?</a><a href="#ch42" data-cat="rl"><span>CH42</span>The Bellman Equation</a><a href="#ch43" data-cat="rl"><span>CH43</span>Applying RL Step by Step</a><a href="#ch44" data-cat="rl"><span>CH44</span>Epsilon-Greedy Strategy</a><a href="#ch45" data-cat="rl"><span>CH45</span>What Does the RL Agent Think?</a><a href="#ch46" data-cat="code"><span>CH46</span>Python Crash Course</a><a href="#ch47" data-cat="code"><span>CH47</span>Tkinter: Windows and Buttons</a><a href="#ch48" data-cat="code"><span>CH48</span>sklearn AI Toolkit</a><a href="#ch49" data-cat="code"><span>CH49</span>Every AI Function Explained</a><a href="#ch51" data-cat="rl"><span>CH51</span>Markov Decision Processes (MDP) &amp; Value Functions</a><a href="#ch52" data-cat="rl"><span>CH52</span>Deep Q-Networks (DQN) &amp; Replay Buffers</a><a href="#ch53" data-cat="rl"><span>CH53</span>Policy Gradients, Actor-Critic &amp; PPO</a><a href="#ch54" data-cat="rl"><span>CH54</span>RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn)</a><a href="#ch55" data-cat="rl"><span>CH55</span>Multi-Agent RL &amp; Self-Play</a><a href="#ch56" data-cat="audio"><span>CH56</span>Voice &amp; Audio AI + Interactive Sound Lab</a><a href="#ch50" data-cat="glossary"><span>CH50</span>Full Glossary</a>
-    </div>
-  </div>
 
-  <div class="chapter" id="ch01" data-cat="foundations">
+    <div class="notes-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>📝 Personal Study Notes (Saved Locally)</strong>
+        <small class="muted-txt">Press <code>/</code> to search · <code>Esc</code> to stop voice</small>
+      </div>
+      <textarea id="study-notes" class="notes-input" placeholder="Write your AI/RL formulas or study notes here..."></textarea>
+      <div id="notes-preview" class="notes-preview"></div>
+    </div>
+
+    <div class="toc" id="top">
+      <div class="toc-top">
+        <h2>Table of Contents — 56 Chapters</h2>
+        <span class="muted-txt">Click any chapter or use 🔊 Listen on any card</span>
+      </div>
+      <div class="toc-grid">
+        <a href="#ch01" data-cat="foundations"><span>CH01</span>What Is a Computer?</a><a href="#ch02" data-cat="foundations"><span>CH02</span>What Is Code?</a><a href="#ch03" data-cat="foundations"><span>CH03</span>What Is Data?</a><a href="#ch04" data-cat="foundations"><span>CH04</span>What Is Artificial Intelligence?</a><a href="#ch05" data-cat="foundations"><span>CH05</span>Normal Code vs AI Code</a><a href="#ch06" data-cat="foundations"><span>CH06</span>Types of AI</a><a href="#ch07" data-cat="foundations"><span>CH07</span>Supervised Learning</a><a href="#ch08" data-cat="foundations"><span>CH08</span>Unsupervised Learning</a><a href="#ch09" data-cat="foundations"><span>CH09</span>Reinforcement Learning (Intro)</a><a href="#ch10" data-cat="neural"><span>CH10</span>What Is a Blank Model?</a><a href="#ch11" data-cat="neural"><span>CH11</span>What Are Weights?</a><a href="#ch12" data-cat="neural"><span>CH12</span>What Are Biases?</a><a href="#ch13" data-cat="neural"><span>CH13</span>Training Data: X and Y</a><a href="#ch14" data-cat="neural"><span>CH14</span>What Is a Label?</a><a href="#ch15" data-cat="neural"><span>CH15</span>What Is Training?</a><a href="#ch16" data-cat="neural"><span>CH16</span>What Is an Epoch?</a><a href="#ch17" data-cat="neural"><span>CH17</span>What Is a Loss Function?</a><a href="#ch18" data-cat="neural"><span>CH18</span>What Is a Learning Rate?</a><a href="#ch19" data-cat="neural"><span>CH19</span>What Is a Neuron?</a><a href="#ch20" data-cat="neural"><span>CH20</span>What Are Layers?</a><a href="#ch21" data-cat="neural"><span>CH21</span>What Is a Neural Network?</a><a href="#ch22" data-cat="neural"><span>CH22</span>The Forward Pass</a><a href="#ch23" data-cat="neural"><span>CH23</span>What Does AI Think Before Answering?</a><a href="#ch24" data-cat="neural"><span>CH24</span>How AI Makes a Decision</a><a href="#ch25" data-cat="neural"><span>CH25</span>What Is ReLU?</a><a href="#ch26" data-cat="neural"><span>CH26</span>What Is Softmax?</a><a href="#ch27" data-cat="neural"><span>CH27</span>What Is Backpropagation?</a><a href="#ch28" data-cat="neural"><span>CH28</span>AI Learning from Numbers</a><a href="#ch29" data-cat="neural"><span>CH29</span>AI Learning from Text</a><a href="#ch30" data-cat="neural"><span>CH30</span>AI Learning from Images</a><a href="#ch31" data-cat="audio"><span>CH31</span>AI Learning from Audio</a><a href="#ch32" data-cat="neural"><span>CH32</span>What Is Overfitting?</a><a href="#ch33" data-cat="neural"><span>CH33</span>What Is Underfitting?</a><a href="#ch34" data-cat="neural"><span>CH34</span>Dataset Splits</a><a href="#ch35" data-cat="neural"><span>CH35</span>Normalisation and Scaling</a><a href="#ch36" data-cat="neural"><span>CH36</span>What Is a CNN?</a><a href="#ch37" data-cat="neural"><span>CH37</span>What Is an RNN?</a><a href="#ch38" data-cat="neural"><span>CH38</span>What Is a Transformer?</a><a href="#ch39" data-cat="rl"><span>CH39</span>Reinforcement Learning Deep Dive</a><a href="#ch40" data-cat="rl"><span>CH40</span>State, Action, Reward</a><a href="#ch41" data-cat="rl"><span>CH41</span>What Is a Q-Table?</a><a href="#ch42" data-cat="rl"><span>CH42</span>The Bellman Equation</a><a href="#ch43" data-cat="rl"><span>CH43</span>Applying RL Step by Step</a><a href="#ch44" data-cat="rl"><span>CH44</span>Epsilon-Greedy Strategy</a><a href="#ch45" data-cat="rl"><span>CH45</span>What Does the RL Agent Think?</a><a href="#ch46" data-cat="code"><span>CH46</span>Python Crash Course</a><a href="#ch47" data-cat="code"><span>CH47</span>Tkinter: Windows and Buttons</a><a href="#ch48" data-cat="code"><span>CH48</span>sklearn AI Toolkit</a><a href="#ch49" data-cat="code"><span>CH49</span>Every AI Function Explained</a><a href="#ch51" data-cat="rl"><span>CH51</span>Markov Decision Processes (MDP) &amp; Value Functions</a><a href="#ch52" data-cat="rl"><span>CH52</span>Deep Q-Networks (DQN) &amp; Replay Buffers</a><a href="#ch53" data-cat="rl"><span>CH53</span>Policy Gradients, Actor-Critic &amp; PPO</a><a href="#ch54" data-cat="rl"><span>CH54</span>RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn)</a><a href="#ch55" data-cat="rl"><span>CH55</span>Multi-Agent RL &amp; Self-Play</a><a href="#ch56" data-cat="audio"><span>CH56</span>Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab</a><a href="#ch50" data-cat="glossary"><span>CH50</span>Full Glossary</a>
+      </div>
+    </div>
+
+    <div class="chapter" id="ch01" data-cat="foundations">
 <div class="ch-header">
   <div class="ch-num">CH 01</div>
   <h2 class="ch-title">What Is a Computer?</h2>
@@ -419,7 +481,30 @@ model.<span class='cf'>fit</span>(X, y)
 <span class='cf'>print</span>(model.coefs_[<span class='cn'>0</span>].shape)  <span class='cm'># (26, 64)  layer 1</span>
 <span class='cf'>print</span>(model.coefs_[<span class='cn'>1</span>].shape)  <span class='cm'># (64, 32)  layer 2</span>
 <span class='cf'>print</span>(model.coefs_[<span class='cn'>2</span>].shape)  <span class='cm'># (32, N)   output layer</span></code></pre></div>
-</div><div class="chapter" id="ch22" data-cat="neural">
+</div>
+
+<div class="lab-box" id="nn-playground">
+  <div class="lab-head">
+    <div><strong>⚡ Live Neuron &amp; Forward-Pass Playground</strong><br><small class="muted-txt">Slide inputs and weights to watch a real neuron compute <code>z = w1·x1 + w2·x2 + b</code> and apply ReLU / Sigmoid!</small></div>
+    <button class="btn btn-sm btn-ghost" onclick="nnReset()">↺ Reset</button>
+  </div>
+  <div class="nn-wrap">
+    <div class="nn-sliders">
+      <label class="slider-lbl">Input x₁: <strong id="nn-x1-v">0.80</strong><input type="range" id="nn-x1" min="-2" max="2" step="0.1" value="0.8" oninput="nnUpdate()"></label>
+      <label class="slider-lbl">Weight w₁: <strong id="nn-w1-v">1.20</strong><input type="range" id="nn-w1" min="-2" max="2" step="0.1" value="1.2" oninput="nnUpdate()"></label>
+      <label class="slider-lbl">Input x₂: <strong id="nn-x2-v">-0.40</strong><input type="range" id="nn-x2" min="-2" max="2" step="0.1" value="-0.4" oninput="nnUpdate()"></label>
+      <label class="slider-lbl">Weight w₂: <strong id="nn-w2-v">0.90</strong><input type="range" id="nn-w2" min="-2" max="2" step="0.1" value="0.9" oninput="nnUpdate()"></label>
+      <label class="slider-lbl">Bias b: <strong id="nn-b-v">0.10</strong><input type="range" id="nn-b" min="-2" max="2" step="0.1" value="0.1" oninput="nnUpdate()"></label>
+    </div>
+    <div class="nn-outputs">
+      <div class="nn-card"><span>Raw Sum (z)</span><strong id="nn-z">0.70</strong></div>
+      <div class="nn-card"><span>ReLU max(0, z)</span><strong id="nn-relu" style="color:var(--accent3)">0.70</strong></div>
+      <div class="nn-card"><span>Sigmoid σ(z)</span><strong id="nn-sig" style="color:var(--accent)">66.8%</strong></div>
+      <div class="nn-bar-wrap"><div class="nn-bar" id="nn-bar"></div></div>
+    </div>
+  </div>
+</div>
+<div class="chapter" id="ch22" data-cat="neural">
 <div class="ch-header">
   <div class="ch-num">CH 22</div>
   <h2 class="ch-title">The Forward Pass</h2>
@@ -704,34 +789,43 @@ Q[state][action] = current_q + alpha * td_error
 
 <div class="lab-box" id="rl-playground">
   <div class="lab-head">
-    <div><strong>🎮 Interactive RL Q-Learning Playground (5×5 GridWorld)</strong><br><small style="color:#94a3b8">Watch the AI learn to avoid walls/traps and reach 🏆 (+10) using the Bellman Equation!</small></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div><strong>🎮 Interactive RL Q-Learning Studio (5×5 GridWorld)</strong><br><small class="muted-txt">Watch heat-mapped Q-values, policy arrows, and live reward curves as the agent learns!</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <select id="rl-preset" class="btn btn-sm" onchange="rlReset()">
+        <option value="classic">🗺️ Classic Maze</option>
+        <option value="cliff">🌋 Cliff Walk</option>
+        <option value="corridor">🚪 Double Gate</option>
+      </select>
       <button class="btn btn-sm" onclick="rlStep()">⏭ 1 Step</button>
       <button class="btn btn-sm btn-accent" id="rl-play-btn" onclick="rlTogglePlay()">▶ Auto Train</button>
-      <button class="btn btn-sm" onclick="rlTrainFast(200)">⚡ Train 200 Episodes</button>
+      <button class="btn btn-sm" onclick="rlTrainFast(250)">⚡ Train 250 Episodes</button>
       <button class="btn btn-sm btn-ghost" onclick="rlReset()">↺ Reset</button>
     </div>
   </div>
   <div class="rl-grid-wrap">
     <div>
       <div id="rl-grid" class="rl-grid"></div>
-      <div class="rl-legend">🤖 Agent &nbsp;|&nbsp; 🏆 Goal (+10) &nbsp;|&nbsp; 🔥 Trap (-5) &nbsp;|&nbsp; 🧱 Wall (-1) &nbsp;|&nbsp; Step (-0.1)</div>
+      <div class="rl-legend">🤖 Agent · 🏆 Goal (+10) · 🔥 Trap (-5) · 🧱 Wall (-1) · Step (-0.1)</div>
+      <canvas id="rl-chart" width="334" height="80" style="margin-top:10px"></canvas>
     </div>
     <div class="rl-stats">
       <div class="stat-row"><span>Episode:</span><strong id="rl-ep">0</strong></div>
-      <div class="stat-row"><span>Total Reward:</span><strong id="rl-rew">0.0</strong></div>
+      <div class="stat-row"><span>Current Return:</span><strong id="rl-rew">0.0</strong></div>
       <div class="stat-row"><span>Epsilon (Explore):</span><strong id="rl-eps-val">0.80</strong></div>
-      <div class="stat-row"><span>Wins:</span><strong id="rl-wins">0</strong></div>
+      <div class="stat-row"><span>Wins / Win Rate:</span><strong id="rl-wins">0 (0%)</strong></div>
       <label class="slider-lbl">Learning Rate α: <span id="lbl-alpha">0.20</span>
         <input type="range" id="sl-alpha" min="0.05" max="0.8" step="0.05" value="0.20" oninput="document.getElementById('lbl-alpha').textContent=Number(this.value).toFixed(2)">
       </label>
       <label class="slider-lbl">Discount γ: <span id="lbl-gamma">0.90</span>
         <input type="range" id="sl-gamma" min="0.5" max="0.99" step="0.01" value="0.90" oninput="document.getElementById('lbl-gamma').textContent=Number(this.value).toFixed(2)">
       </label>
-      <label class="slider-lbl" style="display:flex;align-items:center;gap:8px;margin-top:6px">
-        <input type="checkbox" id="rl-sound" checked> 🔊 Sound Effects &amp; Voice Tips
+      <label class="slider-lbl">Explore ε: <span id="lbl-eps">0.80</span>
+        <input type="range" id="sl-eps" min="0.01" max="1.0" step="0.01" value="0.80" oninput="rlEps=parseFloat(this.value);document.getElementById('lbl-eps').textContent=rlEps.toFixed(2);document.getElementById('rl-eps-val').textContent=rlEps.toFixed(2);">
       </label>
-      <div id="rl-thought" class="rl-thought">Click <b>1 Step</b> or <b>Auto Train</b> to see the agent's Bellman update live!</div>
+      <label class="slider-lbl" style="display:flex;align-items:center;gap:8px;margin-top:4px">
+        <input type="checkbox" id="rl-sound" checked> 🔊 Reward Sound Effects
+      </label>
+      <div id="rl-thought" class="rl-thought">Click 1 Step or Auto Train to watch the Bellman update live!</div>
     </div>
   </div>
 </div>
@@ -852,7 +946,7 @@ pipe.<span class='cf'>predict</span>(X_test)   <span class='cm'># auto-scales th
   <h2 class="ch-title">Markov Decision Processes (MDP) &amp; Value Functions</h2>
 <div class="ch-actions"><button class="btn-mini listen-btn" onclick="speakChapter('ch51', this)" title="Listen to this lesson">🔊 Listen</button><button class="btn-mini done-btn" data-ch="ch51" onclick="toggleDone('ch51', this)" title="Mark completed">✓ Done</button></div></div>
 <div class="simple-block"><div class="label">🐣 Simple Version</div>
-<p style="margin:10px 0;font-size:15px">An <strong>MDP</strong> is just the formal rulebook of a Reinforcement Learning game. It says: <em>"Where you go next depends only on where you are right now and what action you pick — not your whole past."</em></p>
+<p style="margin:10px 0;font-size:15px">An <strong>MDP</strong> is the formal rulebook of a Reinforcement Learning game. It says: <em>"Where you go next depends only on where you are right now and what action you pick — not your whole past."</em></p>
 <p style="margin:10px 0;font-size:15px">Inside this game, the AI tracks two scoreboards: <strong>V(s)</strong> (how good is it to be in this room?) and <strong>Q(s, a)</strong> (how good is it to take this specific door from this room?).</p>
 </div>
 <div class="real-block"><div class="label">🔬 Real Version</div>
@@ -981,11 +1075,11 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
 </div><div class="chapter" id="ch56" data-cat="audio">
 <div class="ch-header">
   <div class="ch-num">CH 56</div>
-  <h2 class="ch-title">Voice &amp; Audio AI + Interactive Sound Lab</h2>
+  <h2 class="ch-title">Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab</h2>
 <div class="ch-actions"><button class="btn-mini listen-btn" onclick="speakChapter('ch56', this)" title="Listen to this lesson">🔊 Listen</button><button class="btn-mini done-btn" data-ch="ch56" onclick="toggleDone('ch56', this)" title="Mark completed">✓ Done</button></div></div>
 <div class="simple-block"><div class="label">🐣 Simple Version</div>
 <p style="margin:10px 0;font-size:15px">Sound is just air vibrating fast. To teach AI to hear speech or music, we turn vibrations into a <strong>Spectrogram</strong> (a heat-map picture of frequencies over time) and feed it to a Neural Network!</p>
-<p style="margin:10px 0;font-size:15px">Use the <strong>Interactive Voice &amp; Audio Lab</strong> below to hear real spoken AI lessons and see live sound waves &amp; frequency bars in action.</p>
+<p style="margin:10px 0;font-size:15px">Use the <strong>Interactive Voice &amp; Audio Lab</strong> below to hear 6 spoken AI &amp; RL lessons, visualize live sound waves + frequency bars, and test yourself with the quick AI &amp; RL Quiz!</p>
 </div>
 <div class="real-block"><div class="label">🔬 Real Version</div>
 <p style="margin:10px 0;font-size:15px">Modern speech AI (Whisper, Wav2Vec2, TTS) follows a 4-stage pipeline:</p>
@@ -1001,30 +1095,16 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
     <button class="btn btn-sm btn-ghost" onclick="stopSpeech()">⏹ Stop Voice</button>
   </div>
   <div class="voice-cards">
-    <button class="voice-card" onclick="playVoiceLesson(0, this)">
-      <span class="vc-tag">Lesson 1 · Basics</span>
-      <strong>What Is a Neural Network?</strong>
-      <small>30s spoken intuition</small>
-    </button>
-    <button class="voice-card" onclick="playVoiceLesson(1, this)">
-      <span class="vc-tag">Lesson 2 · Learning</span>
-      <strong>How Backpropagation Fixes Mistakes</strong>
-      <small>30s spoken intuition</small>
-    </button>
-    <button class="voice-card" onclick="playVoiceLesson(2, this)">
-      <span class="vc-tag">Lesson 3 · RL Core</span>
-      <strong>State, Action, Reward &amp; Q-Learning</strong>
-      <small>35s spoken intuition</small>
-    </button>
-    <button class="voice-card" onclick="playVoiceLesson(3, this)">
-      <span class="vc-tag">Lesson 4 · Modern RL</span>
-      <strong>How PPO &amp; RLHF Train ChatGPT</strong>
-      <small>35s spoken intuition</small>
-    </button>
+    <button class="voice-card" onclick="playVoiceLesson(0, this)"><span class="vc-tag">Lesson 1 · Basics</span><strong>What Is a Neural Network?</strong><small>Spoken intuition</small></button>
+    <button class="voice-card" onclick="playVoiceLesson(1, this)"><span class="vc-tag">Lesson 2 · Learning</span><strong>How Backpropagation Works</strong><small>Spoken intuition</small></button>
+    <button class="voice-card" onclick="playVoiceLesson(2, this)"><span class="vc-tag">Lesson 3 · RL Core</span><strong>State, Action, Reward &amp; Q-Table</strong><small>Spoken intuition</small></button>
+    <button class="voice-card" onclick="playVoiceLesson(3, this)"><span class="vc-tag">Lesson 4 · Deep RL</span><strong>DQN &amp; Replay Buffers</strong><small>Spoken intuition</small></button>
+    <button class="voice-card" onclick="playVoiceLesson(4, this)"><span class="vc-tag">Lesson 5 · Modern RL</span><strong>PPO, RLHF &amp; GRPO Reasoning</strong><small>Spoken intuition</small></button>
+    <button class="voice-card" onclick="playVoiceLesson(5, this)"><span class="vc-tag">Lesson 6 · Audio AI</span><strong>How AI Hears Spectrograms</strong><small>Spoken intuition</small></button>
   </div>
   <div class="transcript-box" id="voice-transcript">Click any lesson above to hear a clear voice explanation with live transcript here.</div>
   <div class="lab-head" style="margin-top:18px">
-    <div><strong>🎹 Live Audio Tone &amp; Frequency Visualizer (How AI Sees Sound)</strong></div>
+    <div><strong>🎹 Live Audio Waveform &amp; Frequency Spectrum Visualizer</strong></div>
   </div>
   <div class="audio-controls">
     <button class="btn btn-sm" onclick="playTone(220, 'sine', 'Low Voice / Bass (220 Hz)')">🔈 220 Hz Low</button>
@@ -1032,9 +1112,16 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
     <button class="btn btn-sm" onclick="playTone(880, 'triangle', 'Bright Harmonic (880 Hz)')">✨ 880 Hz Harmonic</button>
     <button class="btn btn-sm" onclick="playRewardChime(true)">🏆 RL +10 Reward Chime</button>
     <button class="btn btn-sm" onclick="playRewardChime(false)">💥 RL -1 Wall Buzz</button>
-    <span id="audio-status" class="muted-txt">Click a sound button to visualize its waveform</span>
+    <span id="audio-status" class="muted-txt">Click a sound button to visualize waveform + spectrum</span>
   </div>
-  <canvas id="audio-canvas" width="700" height="120"></canvas>
+  <canvas id="audio-canvas" width="700" height="130"></canvas>
+</div>
+<div class="lab-box" id="quiz-lab">
+  <div class="lab-head">
+    <div><strong>🧪 Quick AI &amp; RL Mastery Quiz</strong><br><small class="muted-txt">Test your understanding with instant explanations &amp; optional voice feedback.</small></div>
+    <span id="quiz-score" class="badge">Score: 0 / 6</span>
+  </div>
+  <div id="quiz-box"></div>
 </div>
 </div>
 </div><div class="chapter" id="ch50" data-cat="glossary">
@@ -1045,23 +1132,41 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
 <div class="simple-block"><div class="label">🐣 Simple Version</div><p style='margin:10px 0;font-size:15px'>Every AI term you will ever encounter — short, plain-English definitions.</p></div><div class="real-block"><div class="label">🔬 Real Version</div><div class="gloss-grid"><div class="gloss-item"><div class="gloss-term">Accuracy</div><div class="gloss-def">Fraction of correct predictions. 0.0 = never right. 1.0 = always right.</div></div><div class="gloss-item"><div class="gloss-term">Action (RL)</div><div class="gloss-def">Something the RL agent does: move, say a word, buy a stock.</div></div><div class="gloss-item"><div class="gloss-term">Activation Function</div><div class="gloss-def">Applied to neuron output to add non-linearity. ReLU, softmax, sigmoid.</div></div><div class="gloss-item"><div class="gloss-term">Adam</div><div class="gloss-def">Popular weight-update algorithm. Adapts learning rate automatically. Default in sklearn.</div></div><div class="gloss-item"><div class="gloss-term">Agent (RL)</div><div class="gloss-def">The AI that learns and acts in RL.</div></div><div class="gloss-item"><div class="gloss-term">Argmax</div><div class="gloss-def">Index of the largest value in a list. np.argmax([0.1, 0.8, 0.1]) → 1</div></div><div class="gloss-item"><div class="gloss-term">Backpropagation</div><div class="gloss-def">Computes which weights caused the error and by how much. Works backwards.</div></div><div class="gloss-item"><div class="gloss-term">Batch</div><div class="gloss-def">Small subset of training data processed before one weight update.</div></div><div class="gloss-item"><div class="gloss-term">Bellman Equation</div><div class="gloss-def">Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]. Core RL formula.</div></div><div class="gloss-item"><div class="gloss-term">Bias (neuron)</div><div class="gloss-def">One extra learnable number per neuron. Lets neuron fire with zero inputs.</div></div><div class="gloss-item"><div class="gloss-term">Blank Model</div><div class="gloss-def">Model with random weights. Knows nothing. Output is random.</div></div><div class="gloss-item"><div class="gloss-term">Classification</div><div class="gloss-def">Predict a category: cat/dog, spam/not-spam.</div></div><div class="gloss-item"><div class="gloss-term">CNN</div><div class="gloss-def">Convolutional Neural Network. Uses sliding filters. Best for images.</div></div><div class="gloss-item"><div class="gloss-term">Cross-Entropy</div><div class="gloss-def">Loss function for classification. Penalises confident wrong answers.</div></div><div class="gloss-item"><div class="gloss-term">Cross-Validation</div><div class="gloss-def">Test model on multiple data splits. More reliable than one split.</div></div><div class="gloss-item"><div class="gloss-term">Deep Learning</div><div class="gloss-def">Neural networks with many layers. Powers ChatGPT, image AI.</div></div><div class="gloss-item"><div class="gloss-term">Discount Factor γ</div><div class="gloss-def">How much future rewards matter. 0.9 = near future matters a lot.</div></div><div class="gloss-item"><div class="gloss-term">Epoch</div><div class="gloss-def">One full pass through all training data.</div></div><div class="gloss-item"><div class="gloss-term">Epsilon-Greedy</div><div class="gloss-def">RL strategy: explore randomly ε% of the time, exploit the rest.</div></div><div class="gloss-item"><div class="gloss-term">Episode (RL)</div><div class="gloss-def">One complete run from start to end (one game, one conversation).</div></div><div class="gloss-item"><div class="gloss-term">Feature</div><div class="gloss-def">One piece of information about an example: size, colour, age.</div></div><div class="gloss-item"><div class="gloss-term">Feature Extraction</div><div class="gloss-def">Converting raw data (image, audio, text) to numbers for AI.</div></div><div class="gloss-item"><div class="gloss-term">Feature Vector</div><div class="gloss-def">A list of numbers describing one example.</div></div><div class="gloss-item"><div class="gloss-term">Forward Pass</div><div class="gloss-def">Running data through network layers from input to output to get prediction.</div></div><div class="gloss-item"><div class="gloss-term">Gradient</div><div class="gloss-def">Direction and magnitude of change needed to reduce loss.</div></div><div class="gloss-item"><div class="gloss-term">Gradient Descent</div><div class="gloss-def">Algorithm: adjust weights in direction that reduces loss.</div></div><div class="gloss-item"><div class="gloss-term">Hidden Layer</div><div class="gloss-def">Layers between input and output. Where learning happens.</div></div><div class="gloss-item"><div class="gloss-term">Label</div><div class="gloss-def">Correct answer for one training example. Also called target or ground truth.</div></div><div class="gloss-item"><div class="gloss-term">Layer</div><div class="gloss-def">Group of neurons. Input layer, hidden layers, output layer.</div></div><div class="gloss-item"><div class="gloss-term">Learning Rate α</div><div class="gloss-def">How big a step to take when updating weights. Typical: 0.001.</div></div><div class="gloss-item"><div class="gloss-term">Loss</div><div class="gloss-def">Number measuring how wrong the model is. Train to minimise this.</div></div><div class="gloss-item"><div class="gloss-term">Loss Function</div><div class="gloss-def">Formula to compute loss. Cross-entropy for classification, MSE for regression.</div></div><div class="gloss-item"><div class="gloss-term">Model</div><div class="gloss-def">Trained AI system. Holds all learned weights. Input → prediction.</div></div><div class="gloss-item"><div class="gloss-term">MSE</div><div class="gloss-def">Mean Squared Error. average((prediction − truth)²). For regression.</div></div><div class="gloss-item"><div class="gloss-term">Neural Network</div><div class="gloss-def">Many neurons in layers. Can learn very complex patterns.</div></div><div class="gloss-item"><div class="gloss-term">Neuron</div><div class="gloss-def">Basic unit. Multiplies inputs by weights, adds bias, applies activation.</div></div><div class="gloss-item"><div class="gloss-term">Normalisation</div><div class="gloss-def">Scale features to similar range so no feature dominates.</div></div><div class="gloss-item"><div class="gloss-term">One-Hot Encoding</div><div class="gloss-def">Class 2 of 4 → [0, 0, 1, 0]. Done automatically inside models.</div></div><div class="gloss-item"><div class="gloss-term">Overfitting</div><div class="gloss-def">Memorised training data. Train accuracy high, test accuracy low.</div></div><div class="gloss-item"><div class="gloss-term">Policy (RL)</div><div class="gloss-def">Strategy: given state, which action to take?</div></div><div class="gloss-item"><div class="gloss-term">Prediction</div><div class="gloss-def">Model's output for a given input.</div></div><div class="gloss-item"><div class="gloss-term">Q-Table</div><div class="gloss-def">2D matrix of Q-values. Q[state][action] = quality score.</div></div><div class="gloss-item"><div class="gloss-term">Q-Value</div><div class="gloss-def">Expected total reward for taking action a in state s.</div></div><div class="gloss-item"><div class="gloss-term">ReLU</div><div class="gloss-def">relu(x) = max(0, x). Most common hidden-layer activation.</div></div><div class="gloss-item"><div class="gloss-term">Regression</div><div class="gloss-def">Predict a continuous number (not a category).</div></div><div class="gloss-item"><div class="gloss-term">Reinforcement Learning</div><div class="gloss-def">Learn by trial and error using reward signal. No labelled data.</div></div><div class="gloss-item"><div class="gloss-term">Reward (RL)</div><div class="gloss-def">Feedback: positive = good, zero = neutral, negative = bad.</div></div><div class="gloss-item"><div class="gloss-term">RNN</div><div class="gloss-def">Recurrent Neural Network. Processes sequences with memory.</div></div><div class="gloss-item"><div class="gloss-term">Softmax</div><div class="gloss-def">Converts raw scores to probabilities summing to 1.0.</div></div><div class="gloss-item"><div class="gloss-term">State (RL)</div><div class="gloss-def">Agent's current observation of the environment.</div></div><div class="gloss-item"><div class="gloss-term">Supervised Learning</div><div class="gloss-def">Learning from labelled examples (X and y pairs).</div></div><div class="gloss-item"><div class="gloss-term">TD Error</div><div class="gloss-def">Temporal Difference Error. How surprised was the agent? target − current Q.</div></div><div class="gloss-item"><div class="gloss-term">Test Set</div><div class="gloss-def">Data model never saw. Used for honest final evaluation.</div></div><div class="gloss-item"><div class="gloss-term">Training</div><div class="gloss-def">Adjusting weights to reduce loss. model.fit(X, y) does this.</div></div><div class="gloss-item"><div class="gloss-term">Transformer</div><div class="gloss-def">Architecture using self-attention. Powers GPT, BERT.</div></div><div class="gloss-item"><div class="gloss-term">Underfitting</div><div class="gloss-def">Model too simple or under-trained. Both train and test accuracy low.</div></div><div class="gloss-item"><div class="gloss-term">Unsupervised Learning</div><div class="gloss-def">Learning from unlabelled data. Finds groups and patterns.</div></div><div class="gloss-item"><div class="gloss-term">Validation Set</div><div class="gloss-def">Monitor overfitting during training. Different from test set.</div></div><div class="gloss-item"><div class="gloss-term">Weight</div><div class="gloss-def">Learnable number on a connection between neurons.</div></div><div class="gloss-item"><div class="gloss-term">Weight Matrix</div><div class="gloss-def">2D array of weights for one layer. Shape: (fan_in, fan_out).</div></div><div class="gloss-item"><div class="gloss-term">X</div><div class="gloss-def">Input data. Shape: (n_examples, n_features).</div></div><div class="gloss-item"><div class="gloss-term">y</div><div class="gloss-def">Labels/targets. Shape: (n_examples,).</div></div><div class="gloss-item"><div class="gloss-term">Actor-Critic</div><div class="gloss-def">RL architecture with two networks: Actor picks actions, Critic scores how good they were.</div></div><div class="gloss-item"><div class="gloss-term">Advantage A(s,a)</div><div class="gloss-def">Q(s,a) − V(s). Measures how much better an action is compared to the average action in that state.</div></div><div class="gloss-item"><div class="gloss-term">DQN (Deep Q-Network)</div><div class="gloss-def">Uses a neural network instead of a Q-table so RL works on huge states like video frames.</div></div><div class="gloss-item"><div class="gloss-term">GRPO</div><div class="gloss-def">Group Relative Policy Optimization. Compares multiple answers in a group to train reasoning LLMs without a separate critic.</div></div><div class="gloss-item"><div class="gloss-term">MDP (Markov Decision Process)</div><div class="gloss-def">Mathematical framework for RL: (States, Actions, Transitions, Rewards, Discount γ).</div></div><div class="gloss-item"><div class="gloss-term">MFCC</div><div class="gloss-def">Mel-Frequency Cepstral Coefficients. Compact audio features mimicking human ear perception.</div></div><div class="gloss-item"><div class="gloss-term">PPO</div><div class="gloss-def">Proximal Policy Optimization. Clips policy updates so RL training stays stable. Powers robotics and RLHF.</div></div><div class="gloss-item"><div class="gloss-term">Replay Buffer</div><div class="gloss-def">Memory bank storing past (s, a, r, s') experiences so DQN can sample random batches and break correlation.</div></div><div class="gloss-item"><div class="gloss-term">RLHF</div><div class="gloss-def">Reinforcement Learning from Human Feedback. Aligns LLMs using human preference rankings.</div></div><div class="gloss-item"><div class="gloss-term">Self-Play</div><div class="gloss-def">Agent plays against copies of itself to discover superhuman strategies (AlphaZero, Hide & Seek).</div></div><div class="gloss-item"><div class="gloss-term">Spectrogram</div><div class="gloss-def">2D image of sound showing frequency over time and loudness — lets CNNs and Transformers "see" audio.</div></div><div class="gloss-item"><div class="gloss-term">Target Network</div><div class="gloss-def">Slow-updating copy of the Q-network in DQN that keeps Bellman targets stable during training.</div></div></div></div>
 </div>
 
-  <footer>
-    <p style="font-size:20px;font-weight:900;background:linear-gradient(135deg,#4f8ef7,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">MAIX</p>
-    <p>The Complete Guide to AI, Reinforcement Learning &amp; Voice AI</p>
-    <p style="margin-top:8px;font-size:12px">56 Chapters · Live RL Simulator · Voice Audio Examples · Simple + Serious Modes</p>
-  </footer>
-  <a href="#top" class="back-top" title="Back to top">↑</a>
+    <footer>
+      <p style="font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">MAIX</p>
+      <p>The Complete AI, Reinforcement Learning &amp; Voice Audio Academy</p>
+      <p style="margin-top:8px;font-size:12px">56 Chapters · Live Neuron &amp; RL Studios · Voice Audio Examples · Mastery Quiz</p>
+    </footer>
+  </main>
 </div>
+<a href="#top" class="back-top" title="Back to top">↑</a>
 
 <script>
+
+// Safe text helper (prevents HTML/XSS injection)
+function setText(el, str) { if (el) el.textContent = String(str); }
+
+// Theme Accent, Font Size & Mobile Drawer
+function setTheme(name) {
+  document.body.classList.remove('theme-pink', 'theme-emerald');
+  if (name !== 'indigo') document.body.classList.add('theme-' + name);
+  localStorage.setItem('maix_theme', name);
+}
+function setFontSize(sz) {
+  document.body.classList.remove('fs-sm', 'fs-lg');
+  if (sz !== 'md') document.body.classList.add('fs-' + sz);
+}
+function toggleDrawer() { document.getElementById('sidebar').classList.toggle('open'); }
+function closeDrawer() { document.getElementById('sidebar').classList.remove('open'); }
+const savedTheme = localStorage.getItem('maix_theme');
+if (savedTheme) setTheme(savedTheme);
 
 // Reading Progress & Done Persistence
 const doneSet = new Set(JSON.parse(localStorage.getItem('maix_done') || '[]'));
 function updateProgressUI() {
   const total = document.querySelectorAll('.chapter').length;
   const pct = total ? Math.round((doneSet.size / total) * 100) : 0;
-  const lbl = document.getElementById('progress-label');
-  if (lbl) lbl.textContent = `${doneSet.size}/${total} Completed (${pct}%)`;
+  setText(document.getElementById('progress-label'), `${doneSet.size}/${total} (${pct}%)`);
   document.querySelectorAll('.done-btn').forEach(btn => {
     const isDone = doneSet.has(btn.dataset.ch);
     btn.classList.toggle('is-done', isDone);
@@ -1087,20 +1192,21 @@ function setMode(mode, btn) {
   btn.classList.add('active');
 }
 
-// Search & Category Filter
+// Search & Category Filter (uses textContent only — zero HTML reflection)
 let activeCat = 'all';
 function filterContent() {
   const q = document.getElementById('search-input').value.trim().toLowerCase();
+  let visible = 0;
   document.querySelectorAll('.chapter').forEach(ch => {
-    const catOk = activeCat === 'all' || ch.dataset.cat === activeCat;
-    const textOk = !q || ch.textContent.toLowerCase().includes(q);
-    ch.style.display = (catOk && textOk) ? '' : 'none';
+    const show = (activeCat === 'all' || ch.dataset.cat === activeCat) && (!q || ch.textContent.toLowerCase().includes(q));
+    ch.style.display = show ? '' : 'none';
+    if (show) visible++;
   });
-  document.querySelectorAll('.toc a').forEach(a => {
-    const catOk = activeCat === 'all' || a.dataset.cat === activeCat;
-    const textOk = !q || a.textContent.toLowerCase().includes(q);
-    a.style.display = (catOk && textOk) ? '' : 'none';
+  document.querySelectorAll('.toc a, .sb-link').forEach(a => {
+    const show = (activeCat === 'all' || a.dataset.cat === activeCat) && (!q || a.textContent.toLowerCase().includes(q));
+    a.style.display = show ? '' : 'none';
   });
+  setText(document.getElementById('search-count'), q ? `${visible} matches` : '');
 }
 function setCategory(cat, btn) {
   activeCat = cat;
@@ -1108,6 +1214,25 @@ function setCategory(cat, btn) {
   btn.classList.add('active');
   filterContent();
 }
+
+// Safe Personal Study Notes (strictly textContent, immune to HTML/XSS injection)
+const notesInput = document.getElementById('study-notes');
+const notesPreview = document.getElementById('notes-preview');
+if (notesInput && notesPreview) {
+  notesInput.value = localStorage.getItem('maix_notes') || '';
+  setText(notesPreview, notesInput.value || 'Your saved notes appear safely here.');
+  notesInput.addEventListener('input', () => {
+    localStorage.setItem('maix_notes', notesInput.value);
+    setText(notesPreview, notesInput.value || 'Your saved notes appear safely here.');
+  });
+}
+
+// Keyboard Shortcuts (/ to search, Esc to stop voice)
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    e.preventDefault(); document.getElementById('search-input').focus();
+  } else if (e.key === 'Escape') { stopSpeech(); closeDrawer(); }
+});
 
 // Copy Code Buttons
 document.querySelectorAll('pre').forEach(pre => {
@@ -1123,6 +1248,35 @@ document.querySelectorAll('pre').forEach(pre => {
   pre.appendChild(btn);
 });
 
+// Live Neuron Playground (CH 21)
+function nnUpdate() {
+  const x1 = parseFloat(document.getElementById('nn-x1').value);
+  const w1 = parseFloat(document.getElementById('nn-w1').value);
+  const x2 = parseFloat(document.getElementById('nn-x2').value);
+  const w2 = parseFloat(document.getElementById('nn-w2').value);
+  const b = parseFloat(document.getElementById('nn-b').value);
+  setText(document.getElementById('nn-x1-v'), x1.toFixed(2));
+  setText(document.getElementById('nn-w1-v'), w1.toFixed(2));
+  setText(document.getElementById('nn-x2-v'), x2.toFixed(2));
+  setText(document.getElementById('nn-w2-v'), w2.toFixed(2));
+  setText(document.getElementById('nn-b-v'), b.toFixed(2));
+  const z = x1 * w1 + x2 * w2 + b;
+  const relu = Math.max(0, z);
+  const sig = 1 / (1 + Math.exp(-z));
+  setText(document.getElementById('nn-z'), z.toFixed(2));
+  setText(document.getElementById('nn-relu'), relu.toFixed(2));
+  setText(document.getElementById('nn-sig'), (sig * 100).toFixed(1) + '%');
+  document.getElementById('nn-bar').style.width = (sig * 100).toFixed(1) + '%';
+}
+function nnReset() {
+  document.getElementById('nn-x1').value = 0.8;
+  document.getElementById('nn-w1').value = 1.2;
+  document.getElementById('nn-x2').value = -0.4;
+  document.getElementById('nn-w2').value = 0.9;
+  document.getElementById('nn-b').value = 0.1;
+  nnUpdate();
+}
+
 // Voice Narration (Web Speech API)
 let currentSpeakBtn = null;
 function stopSpeech() {
@@ -1134,10 +1288,7 @@ function stopSpeech() {
   }
 }
 function speakText(text, btn) {
-  if (!('speechSynthesis' in window)) {
-    alert('Voice speech synthesis is not supported in this browser.');
-    return;
-  }
+  if (!('speechSynthesis' in window)) return;
   const wasSame = (currentSpeakBtn === btn);
   stopSpeech();
   if (wasSame) return;
@@ -1156,25 +1307,27 @@ function speakChapter(cid, btn) {
   const ch = document.getElementById(cid);
   const title = ch.querySelector('.ch-title')?.innerText || '';
   const simple = ch.querySelector('.simple-block')?.innerText.replace('🐣 SIMPLE VERSION', '') || '';
-  const real = ch.querySelector('.real-block')?.innerText.replace('🔬 REAL VERSION', '').slice(0, 700) || '';
-  speakText(`${title}. Simple explanation: ${simple}. Deep dive: ${real}`, btn);
+  const real = ch.querySelector('.real-block')?.innerText.replace('🔬 REAL VERSION', '').slice(0, 750) || '';
+  speakText(`${title}. Simple explanation: ${simple}. Serious deep dive: ${real}`, btn);
 }
 
 const VOICE_LESSONS = [
-  "Lesson 1: What is a Neural Network? Imagine a team of tiny decision makers arranged in layers. Each neuron takes numbers in, multiplies them by weights, adds a bias, and passes the result forward. During training, the network adjusts those weights slightly whenever it makes a mistake, until it reliably recognizes patterns in images, text, or sound.",
-  "Lesson 2: Backpropagation. When a neural network makes a wrong prediction, a loss function measures how wrong it was. Backpropagation walks backwards from the output layer to the input layer, computing exactly which weights caused the error and nudging them down the slope using Gradient Descent.",
-  "Lesson 3: Reinforcement Learning Core. Unlike supervised learning, RL has no labeled answers. An agent observes a State, picks an Action, and receives a numeric Reward. Using the Bellman Equation, it updates its Q-table so good actions get higher scores and bad actions get lower scores over hundreds of episodes.",
-  "Lesson 4: Modern RL — PPO and RLHF. When states are huge or continuous, we use Actor-Critic networks like PPO. And to train ChatGPT or reasoning models, AI generates multiple answers, receives a reward from human preferences or math and code tests, and reinforces the winning reasoning paths."
+  "Lesson 1: What is a Neural Network? Imagine a team of tiny decision makers arranged in layers. Each neuron takes numbers in, multiplies them by weights, adds a bias, and passes the result forward through ReLU. During training, the network adjusts those weights slightly whenever it makes a mistake.",
+  "Lesson 2: Backpropagation. When a neural network makes a wrong prediction, a loss function measures the error. Backpropagation walks backwards from the output layer to the input layer, computing gradients and nudging weights down the slope using Gradient Descent.",
+  "Lesson 3: Reinforcement Learning Core. RL has no labeled answers. An agent observes a State, picks an Action, and receives a numeric Reward. Using the Bellman Equation, it updates its Q-table so good actions get higher scores over hundreds of episodes.",
+  "Lesson 4: Deep Q-Networks and Replay Buffers. When states have millions of pixels, a Q-table is too huge. DQN uses a neural network to predict Q-values, stores memories in a Replay Buffer, and uses a slow Target Network so training stays stable.",
+  "Lesson 5: Modern RL — PPO, RLHF, and GRPO. PPO uses an Actor to pick actions and a Critic to measure Advantage, clipping updates so learning never explodes. ChatGPT and reasoning models use RLHF and GRPO to reinforce helpful, verified reasoning chains.",
+  "Lesson 6: How AI Hears Audio. Sound is converted into a 2D Mel-Spectrogram showing frequency over time. Convolutional and Transformer layers then read those frequency patterns just like an image to transcribe speech or generate voices."
 ];
 function playVoiceLesson(idx, card) {
   document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('active'));
   card.classList.add('active');
   const text = VOICE_LESSONS[idx];
-  document.getElementById('voice-transcript').textContent = text;
+  setText(document.getElementById('voice-transcript'), text);
   speakText(text, null);
 }
 
-// Web Audio API Sound & Visualizer Lab
+// Web Audio API Sound & Dual Spectrum + Waveform Visualizer
 let audioCtx = null;
 function getAudioCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1185,19 +1338,28 @@ function drawWave(analyser) {
   const canvas = document.getElementById('audio-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const buf = new Uint8Array(analyser.frequencyBinCount);
+  const timeBuf = new Uint8Array(analyser.frequencyBinCount);
+  const freqBuf = new Uint8Array(analyser.frequencyBinCount);
   let frames = 0;
   function render() {
     if (frames++ > 90) return;
-    analyser.getByteTimeDomainData(buf);
-    ctx.fillStyle = '#080b10';
+    analyser.getByteTimeDomainData(timeBuf);
+    analyser.getByteFrequencyData(freqBuf);
+    ctx.fillStyle = '#06080f';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const bars = 40;
+    const bw = canvas.width / bars;
+    for (let i = 0; i < bars; i++) {
+      const h = (freqBuf[i * 2] / 255) * canvas.height * 0.7;
+      ctx.fillStyle = 'rgba(168,85,247,0.35)';
+      ctx.fillRect(i * bw, canvas.height - h, bw - 2, h);
+    }
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#4f8ef7';
+    ctx.strokeStyle = '#6366f1';
     ctx.beginPath();
-    const slice = canvas.width / buf.length;
-    for (let i = 0; i < buf.length; i++) {
-      const y = (buf[i] / 128.0) * (canvas.height / 2);
+    const slice = canvas.width / timeBuf.length;
+    for (let i = 0; i < timeBuf.length; i++) {
+      const y = (timeBuf[i] / 128.0) * (canvas.height / 2);
       if (i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * slice, y);
     }
     ctx.stroke();
@@ -1216,8 +1378,7 @@ function playTone(freq, type, label) {
   gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
   osc.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
   osc.start(); osc.stop(ctx.currentTime + 0.7);
-  const st = document.getElementById('audio-status');
-  if (st) st.textContent = 'Playing: ' + label;
+  setText(document.getElementById('audio-status'), 'Playing: ' + label);
   drawWave(analyser);
 }
 function playRewardChime(positive) {
@@ -1235,54 +1396,60 @@ function playRewardChime(positive) {
   drawWave(analyser);
 }
 
-// Interactive 5x5 RL Q-Learning Simulator
+// Interactive 5x5 RL Q-Learning Studio
 const GRID_SIZE = 5;
-const WALLS = new Set(['1,1','2,1','3,3']);
-const TRAPS = new Set(['1,3','3,1']);
-const GOAL = '4,4';
-const DIRS = [[-1,0],[0,1],[1,0],[0,-1]]; // Up, Right, Down, Left
+const PRESETS = {
+  classic: { walls: ['1,1','2,1','3,3'], traps: ['1,3','3,1'], goal: '4,4' },
+  cliff:   { walls: ['1,1','1,2','1,3'], traps: ['4,1','4,2','4,3'], goal: '4,4' },
+  corridor:{ walls: ['2,0','2,1','2,3','2,4'], traps: ['1,2','3,2'], goal: '4,4' }
+};
+const DIRS = [[-1,0],[0,1],[1,0],[0,-1]];
 const ARROWS = ['↑','→','↓','←'];
-let rlQ = {}, rlPos = [0,0], rlEp = 0, rlWins = 0, rlRew = 0, rlEps = 0.80, rlTimer = null;
+let rlQ = {}, rlPos = [0,0], rlEp = 0, rlWins = 0, rlRew = 0, rlEps = 0.80, rlTimer = null, rlHistory = [];
 
+function getPreset() {
+  const k = document.getElementById('rl-preset')?.value || 'classic';
+  return PRESETS[k] || PRESETS.classic;
+}
 function rlReset() {
-  if (rlTimer) { clearInterval(rlTimer); rlTimer = null; document.getElementById('rl-play-btn').textContent = '▶ Auto Train'; }
-  rlQ = {}; rlPos = [0,0]; rlEp = 0; rlWins = 0; rlRew = 0; rlEps = 0.80;
+  if (rlTimer) { clearInterval(rlTimer); rlTimer = null; setText(document.getElementById('rl-play-btn'), '▶ Auto Train'); }
+  rlQ = {}; rlPos = [0,0]; rlEp = 0; rlWins = 0; rlRew = 0; rlEps = 0.80; rlHistory = [];
+  if (document.getElementById('sl-eps')) { document.getElementById('sl-eps').value = 0.80; setText(document.getElementById('lbl-eps'), '0.80'); }
   for (let r = 0; r < GRID_SIZE; r++) for (let c = 0; c < GRID_SIZE; c++) rlQ[`${r},${c}`] = [0,0,0,0];
-  rlRender('Reset Q-table to all zeros. Click 1 Step or Auto Train!');
+  rlRender('Reset Q-table to zeros. Click 1 Step or Auto Train!');
 }
 function rlStep(silent = false) {
+  const { walls, traps, goal } = getPreset();
   const key = `${rlPos[0]},${rlPos[1]}`;
   const alpha = parseFloat(document.getElementById('sl-alpha').value);
   const gamma = parseFloat(document.getElementById('sl-gamma').value);
   let act, mode;
-  if (Math.random() < rlEps) {
-    act = Math.floor(Math.random() * 4);
-    mode = 'EXPLORE';
-  } else {
-    const qs = rlQ[key];
-    const maxQ = Math.max(...qs);
+  if (Math.random() < rlEps) { act = Math.floor(Math.random() * 4); mode = 'EXPLORE'; }
+  else {
+    const qs = rlQ[key]; const maxQ = Math.max(...qs);
     const best = qs.map((v,i)=>v===maxQ?i:-1).filter(i=>i>=0);
-    act = best[Math.floor(Math.random() * best.length)];
-    mode = 'EXPLOIT';
+    act = best[Math.floor(Math.random() * best.length)]; mode = 'EXPLOIT';
   }
   let nr = rlPos[0] + DIRS[act][0], nc = rlPos[1] + DIRS[act][1];
   let reward = -0.1, done = false, msg = '';
-  if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || WALLS.has(`${nr},${nc}`)) {
+  if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || walls.includes(`${nr},${nc}`)) {
     nr = rlPos[0]; nc = rlPos[1]; reward = -1.0; msg = 'Hit wall (-1.0)';
-  } else if (`${nr},${nc}` === GOAL) {
+  } else if (`${nr},${nc}` === goal) {
     reward = 10.0; done = true; rlWins++; msg = 'Reached Goal (+10.0)!';
-  } else if (TRAPS.has(`${nr},${nc}`)) {
+  } else if (traps.includes(`${nr},${nc}`)) {
     reward = -5.0; done = true; msg = 'Fell in Trap (-5.0)!';
-  } else {
-    msg = `Moved ${ARROWS[act]} (-0.1)`;
-  }
+  } else { msg = `Moved ${ARROWS[act]} (-0.1)`; }
   const nKey = `${nr},${nc}`;
   const bestNext = done ? 0 : Math.max(...rlQ[nKey]);
   const oldQ = rlQ[key][act];
   rlQ[key][act] = oldQ + alpha * (reward + gamma * bestNext - oldQ);
   rlRew += reward;
   rlPos = done ? [0,0] : [nr, nc];
-  if (done) { rlEp++; rlEps = Math.max(0.05, rlEps * 0.96); rlRew = 0; }
+  if (done) {
+    rlHistory.push(rlRew);
+    if (rlHistory.length > 50) rlHistory.shift();
+    rlEp++; rlEps = Math.max(0.05, rlEps * 0.96); rlRew = 0;
+  }
   if (!silent) {
     if (done && document.getElementById('rl-sound')?.checked) playRewardChime(reward > 0);
     rlRender(`[${mode}] ${msg} | Q(${key},${ARROWS[act]}): ${oldQ.toFixed(2)} → ${rlQ[key][act].toFixed(2)}`);
@@ -1292,46 +1459,99 @@ function rlTrainFast(episodes) {
   const target = rlEp + episodes;
   let guard = 0;
   while (rlEp < target && guard++ < episodes * 80) rlStep(true);
-  rlRender(`Trained ${episodes} episodes! Agent learned optimal Q-values across the grid.`);
+  rlRender(`Trained ${episodes} episodes! Heatmap shows learned Q-values.`);
 }
 function rlTogglePlay() {
   const btn = document.getElementById('rl-play-btn');
-  if (rlTimer) { clearInterval(rlTimer); rlTimer = null; btn.textContent = '▶ Auto Train'; return; }
-  btn.textContent = '⏸ Pause';
-  rlTimer = setInterval(() => rlStep(false), 120);
+  if (rlTimer) { clearInterval(rlTimer); rlTimer = null; setText(btn, '▶ Auto Train'); return; }
+  setText(btn, '⏸ Pause');
+  rlTimer = setInterval(() => rlStep(false), 110);
 }
 function rlRender(thought) {
   const grid = document.getElementById('rl-grid');
   if (!grid) return;
+  const { walls, traps, goal } = getPreset();
   grid.innerHTML = '';
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
       const k = `${r},${c}`;
       const cell = document.createElement('div');
       cell.className = 'rl-cell';
-      if (WALLS.has(k)) { cell.classList.add('wall'); cell.innerHTML = '🧱'; }
-      else if (k === GOAL) { cell.classList.add('goal'); cell.innerHTML = '🏆<span class="rl-q">+10</span>'; }
-      else if (TRAPS.has(k)) { cell.classList.add('trap'); cell.innerHTML = '🔥<span class="rl-q">-5</span>'; }
+      if (walls.includes(k)) { cell.classList.add('wall'); cell.textContent = '🧱'; }
+      else if (k === goal) { cell.classList.add('goal'); cell.textContent = '🏆 +10'; }
+      else if (traps.includes(k)) { cell.classList.add('trap'); cell.textContent = '🔥 -5'; }
       else {
         const qs = rlQ[k] || [0,0,0,0];
         const maxQ = Math.max(...qs);
         const bestIdx = qs.indexOf(maxQ);
         const isAgent = (rlPos[0] === r && rlPos[1] === c);
         if (isAgent) cell.classList.add('agent');
-        cell.innerHTML = `${isAgent ? '🤖' : ARROWS[bestIdx]}<span class="rl-q">${maxQ.toFixed(1)}</span>`;
+        if (maxQ > 0) cell.style.background = `rgba(16,185,129,${Math.min(0.45, maxQ / 14).toFixed(2)})`;
+        else if (maxQ < -0.3) cell.style.background = `rgba(239,68,68,${Math.min(0.35, Math.abs(maxQ) / 8).toFixed(2)})`;
+        const top = document.createElement('span'); top.textContent = isAgent ? '🤖' : ARROWS[bestIdx];
+        const sub = document.createElement('span'); sub.className = 'rl-q'; sub.textContent = maxQ.toFixed(1);
+        cell.appendChild(top); cell.appendChild(sub);
       }
       grid.appendChild(cell);
     }
   }
-  document.getElementById('rl-ep').textContent = rlEp;
-  document.getElementById('rl-rew').textContent = rlRew.toFixed(1);
-  document.getElementById('rl-eps-val').textContent = rlEps.toFixed(2);
-  document.getElementById('rl-wins').textContent = rlWins;
-  if (thought) document.getElementById('rl-thought').innerHTML = thought;
+  setText(document.getElementById('rl-ep'), rlEp);
+  setText(document.getElementById('rl-rew'), rlRew.toFixed(1));
+  setText(document.getElementById('rl-eps-val'), rlEps.toFixed(2));
+  const rate = rlEp ? Math.round((rlWins / rlEp) * 100) : 0;
+  setText(document.getElementById('rl-wins'), `${rlWins} (${rate}%)`);
+  if (thought) setText(document.getElementById('rl-thought'), thought);
+  const chart = document.getElementById('rl-chart');
+  if (chart && rlHistory.length > 1) {
+    const cx = chart.getContext('2d');
+    cx.fillStyle = '#06080f'; cx.fillRect(0,0,chart.width,chart.height);
+    cx.strokeStyle = '#10b981'; cx.lineWidth = 2; cx.beginPath();
+    rlHistory.forEach((v, i) => {
+      const x = (i / (rlHistory.length - 1)) * chart.width;
+      const y = chart.height - ((Math.min(12, Math.max(-10, v)) + 10) / 22) * chart.height;
+      if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+    });
+    cx.stroke();
+  }
+}
+
+// Interactive Quiz (strictly DOM API + textContent)
+const QUIZ = [
+  { q: 'What does Backpropagation actually compute?', opts: ['Which weights caused the error', 'The dataset size', 'The GPU temperature', 'The number of epochs'], ans: 0 },
+  { q: 'In Reinforcement Learning, what does γ (gamma) control?', opts: ['Image resolution', 'How much future rewards matter', 'Number of layers', 'Vocabulary size'], ans: 1 },
+  { q: 'Why does DQN need a Replay Buffer?', opts: ['To play MP3 files', 'To break correlation between consecutive frames', 'To increase overfitting', 'To remove activation functions'], ans: 1 },
+  { q: 'What does PPO stand for?', opts: ['Proximal Policy Optimization', 'Parallel Pixel Output', 'Pre-trained Python Object', 'Policy Prediction Order'], ans: 0 },
+  { q: 'How does AI convert audio for CNNs/Transformers?', opts: ['Into a 2D Mel-Spectrogram', 'Into SQL tables', 'Into RGB triangles', 'Into Q-tables'], ans: 0 },
+  { q: 'What does GRPO use to score reasoning model outputs?', opts: ['Group-normalized verifiable rewards', 'Manual pixel labels', 'K-Means clustering', 'Random weights'], ans: 0 }
+];
+let quizScore = 0, quizAnswered = new Set();
+function initQuiz() {
+  const box = document.getElementById('quiz-box');
+  if (!box) return;
+  QUIZ.forEach((item, qi) => {
+    const card = document.createElement('div'); card.className = 'quiz-q';
+    const qTitle = document.createElement('strong'); qTitle.textContent = `Q${qi+1}. ${item.q}`;
+    card.appendChild(qTitle);
+    const opts = document.createElement('div'); opts.className = 'quiz-opts';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button'); btn.className = 'quiz-opt'; btn.textContent = opt;
+      btn.onclick = () => {
+        if (quizAnswered.has(qi)) return;
+        quizAnswered.add(qi);
+        if (oi === item.ans) { btn.classList.add('ok'); quizScore++; playRewardChime(true); }
+        else { btn.classList.add('bad'); opts.children[item.ans].classList.add('ok'); playRewardChime(false); }
+        setText(document.getElementById('quiz-score'), `Score: ${quizScore} / ${QUIZ.length}`);
+      };
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts); box.appendChild(card);
+  });
 }
 
 updateProgressUI();
+nnUpdate();
 rlReset();
+initQuiz();
 
 </script>
 </body>
