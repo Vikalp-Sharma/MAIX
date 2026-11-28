@@ -42,7 +42,7 @@ MAIX — Premium AI, Reinforcement Learning &amp; Voice Audio Academy
  MAIX 
  The complete interactive academy for Artificial Intelligence &amp; Reinforcement Learning — from zero intuition to DQN, PPO, RLHF, GRPO, and Voice AI. 
  
- 📚 56 Chapters 
+ 📚 57 Chapters 
  ⚡ Live Neuron Simulator 
  🎮 5×5 Q-Learning Studio 
  🔊 Voice Audio Lessons 
@@ -57,13 +57,13 @@ MAIX — Premium AI, Reinforcement Learning &amp; Voice Audio Academy
 
  
  
- Curriculum (56 Chapters) 
- CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
+ Curriculum (57 Chapters) 
+ CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH57 All Library Functions Explained (Before You Code) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
  
 
  
  
- All (56) 
+ All (57) 
  🐣 Foundations 
  🧠 Neural Nets 
  🤖 Reinforcement Learning 
@@ -87,7 +87,7 @@ MAIX — Premium AI, Reinforcement Learning &amp; Voice Audio Academy
  Click any chapter or use 🔊 Listen on any card 
  
  
- CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
+ CH01 What Is a Computer? CH02 What Is Code? CH03 What Is Data? CH04 What Is Artificial Intelligence? CH05 Normal Code vs AI Code CH06 Types of AI CH07 Supervised Learning CH08 Unsupervised Learning CH09 Reinforcement Learning (Intro) CH57 All Library Functions Explained (Before You Code) CH10 What Is a Blank Model? CH11 What Are Weights? CH12 What Are Biases? CH13 Training Data: X and Y CH14 What Is a Label? CH15 What Is Training? CH16 What Is an Epoch? CH17 What Is a Loss Function? CH18 What Is a Learning Rate? CH19 What Is a Neuron? CH20 What Are Layers? CH21 What Is a Neural Network? CH22 The Forward Pass CH23 What Does AI Think Before Answering? CH24 How AI Makes a Decision CH25 What Is ReLU? CH26 What Is Softmax? CH27 What Is Backpropagation? CH28 AI Learning from Numbers CH29 AI Learning from Text CH30 AI Learning from Images CH31 AI Learning from Audio CH32 What Is Overfitting? CH33 What Is Underfitting? CH34 Dataset Splits CH35 Normalisation and Scaling CH36 What Is a CNN? CH37 What Is an RNN? CH38 What Is a Transformer? CH39 Reinforcement Learning Deep Dive CH40 State, Action, Reward CH41 What Is a Q-Table? CH42 The Bellman Equation CH43 Applying RL Step by Step CH44 Epsilon-Greedy Strategy CH45 What Does the RL Agent Think? CH46 Python Crash Course CH47 Tkinter: Windows and Buttons CH48 sklearn AI Toolkit CH49 Every AI Function Explained CH51 Markov Decision Processes (MDP) &amp; Value Functions CH52 Deep Q-Networks (DQN) &amp; Replay Buffers CH53 Policy Gradients, Actor-Critic &amp; PPO CH54 RLHF, DPO &amp; GRPO (How ChatGPT &amp; Reasoning AI Learn) CH55 Multi-Agent RL &amp; Self-Play CH56 Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab CH50 Full Glossary 
  
  
 
@@ -234,6 +234,88 @@ Reinforcement Learning (Intro)
 
  🔊 Listen ✓ Done 
  🐣 Simple Version Training a dog: Dog sits when told → give treat → dog does it more Dog bites sofa → no treat → dog does it less Nobody told the dog the rules. It learned from consequences. That is RL. 🔬 Real Version RL has four parts: Part Meaning Example Agent The AI doing the learning A robot Environment The world it lives in A maze Action What it can do Move left/right/up/down Reward Feedback: good or bad +10 reach exit, -1 hit wall The agent keeps trying actions, collecting rewards, and learns which actions are best. Unlike supervised learning, RL has NO labelled examples. The AI figures everything out from trial and error. 
+ 
+ 
+ LIBS 
+ 
+
+========================================
+All Library Functions Explained (Before You Code)
+========================================
+
+ 🔊 Listen ✓ Done 
+ 🐣 Simple Version 
+ Before diving into Neural Networks, Reinforcement Learning, and Audio AI, here is every library function you will see in this guide — explained in plain English so nothing looks mysterious later. 
+ 
+ 🔬 Real Version — Complete Function Dictionary 
+ 1. NumPy ( import numpy as np ) — Fast Math &amp; Arrays 
+ 
+ Function What it does Example 
+ np.array(list) Creates a fast math array/matrix np.array([1, 2, 3]) 
+ np.zeros(shape) Creates an array filled with 0s (e.g. blank Q-table) np.zeros((5, 4)) 
+ np.ones(shape) Creates an array filled with 1s np.ones((3, 3)) 
+ np.dot(a, b) Multiplies inputs by weights and sums them np.dot(x, w) + b 
+ np.argmax(arr) Returns index of the biggest number (best action/class) np.argmax([0.1, 0.8]) → 1 
+ np.max(arr) / np.mean(arr) / np.std(arr) Finds highest value, average, or spread np.max(Q[next_state]) 
+ np.random.random() / randint(a, b) Random float [0,1) or integer for RL exploration if np.random.random() &lt; eps: 
+ np.reshape(arr, shape) Changes array dimensions without changing data img.reshape(1, -1) 
+ 
+
+ 2. PyTorch ( import torch, torch.nn as nn ) — Deep Learning &amp; Deep RL 
+ 
+ Function What it does Used in 
+ torch.tensor(data) Converts Python/NumPy data into GPU-ready tensor All inputs &amp; rewards 
+ nn.Linear(in_f, out_f) Fully connected layer: y = xW + b DQN, Actor, Critic 
+ nn.ReLU() / nn.Softmax(dim) Activation functions (zeroes negatives / probabilities) Hidden &amp; output layers 
+ nn.functional.smooth_l1_loss(p, y) Huber loss: stable error metric for Q-learning DQN training 
+ torch.optim.Adam(params, lr) Smart optimizer that adapts learning rate per weight Updating neural nets 
+ optimizer.zero_grad() Clears old gradients before new backward pass Every training step 
+ loss.backward() Runs Backpropagation to compute all weight gradients Every training step 
+ optimizer.step() Applies gradients to update weights Every training step 
+ torch.no_grad() Disables gradient tracking (faster inference/targets) Target network &amp; eval 
+ tensor.gather(dim, idx) Picks Q-value for the exact action taken DQN Q(s, a) lookup 
+ torch.exp(x) / torch.clamp(x, a, b) Converts log-probs to ratios &amp; clips PPO updates PPO surrogate loss 
+ 
+
+ 3. Scikit-Learn ( sklearn ) — Classic Machine Learning 
+ 
+ Function What it does 
+ train_test_split(X, y, test_size=0.2) Splits dataset into 80% training and 20% testing 
+ StandardScaler().fit_transform(X) Scales features to mean=0, std=1 
+ LabelEncoder().fit_transform(y) Converts text labels ( "cat" , "dog" ) to numbers ( 0 , 1 ) 
+ Pipeline([...]) Chains preprocessing + model into one safe workflow 
+ MLPClassifier(...) / MLPRegressor(...) Ready-made Neural Network for classification or numbers 
+ RandomForestClassifier() / KMeans(k) Decision-tree ensemble (supervised) / clustering (unsupervised) 
+ model.fit(X, y) / predict(X) / predict_proba(X) / score(X, y) Train, predict labels, predict probabilities, get accuracy 
+ cross_val_score() / confusion_matrix() / f1_score() Honest evaluation metrics 
+ 
+
+ 4. Gymnasium ( import gymnasium as gym ) — RL Environments 
+ 
+ Function What it does 
+ gym.make("CartPole-v1") Creates a standard RL simulation environment 
+ obs, info = env.reset() Resets game to starting state 
+ obs, reward, term, trunc, info = env.step(action) Executes one action and returns next state, reward, and done flags 
+ env.action_space.sample() Picks a valid random action (for exploration) 
+ 
+
+ 5. Librosa ( import librosa ) — Voice &amp; Audio AI 
+ 
+ Function What it does 
+ y, sr = librosa.load("voice.wav", sr=16000) Loads audio as a 1D waveform array at 16 kHz 
+ librosa.stft(y) Short-Time Fourier Transform (splits audio into frequency slices) 
+ librosa.feature.melspectrogram(y=y, sr=sr) Converts sound into a 2D human-ear frequency image 
+ librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13) Extracts compact voice fingerprint numbers 
+ 
+
+ 6. Tkinter ( import tkinter as tk ) — Desktop Windows &amp; UI 
+ 
+ Function What it does 
+ tk.Tk() / root.mainloop() Creates the app window and keeps it running 
+ tk.Label() / tk.Button() / tk.Entry() Text display, clickable button, and text input box 
+ .pack() / .grid(row, col) / .config() Places widgets on screen or updates them dynamically 
+ 
+ 
  
  
  CH 10 
