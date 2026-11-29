@@ -121,6 +121,7 @@ code{color:#93c5fd}
 .slider-lbl{font-size:12px;color:var(--muted);display:block;}
 .slider-lbl input[type=range]{width:100%;accent-color:var(--accent);}
 .rl-thought{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;color:#cbd5e1;min-height:50px;}
+.el-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px;}
 .voice-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin:12px 0;}
 .voice-card{text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:.15s;}
 .voice-card:hover,.voice-card.active{border-color:var(--pink);background:rgba(236,72,153,.1);}
@@ -1178,8 +1179,25 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
 </ul>
 <div class="lab-box" id="voice-lab">
   <div class="lab-head">
-    <div><strong>🎙️ Voice Audio Examples — Click Any Card to Hear &amp; Follow Along</strong></div>
+    <div><strong>🎙️ ElevenLabs + Voice Audio Studio — Click Any Lesson to Hear</strong><br><small class="muted-txt">Uses <strong>ElevenLabs Neural Voices</strong> when an API key is provided (saved only in your browser), with instant Web Speech fallback.</small></div>
     <button class="btn btn-sm btn-ghost" onclick="stopSpeech()">⏹ Stop Voice</button>
+  </div>
+  <div class="el-bar">
+    <input type="password" id="el-key" class="search-box" style="max-width:260px" placeholder="ElevenLabs API Key (sk_... optional)" oninput="saveElConfig()">
+    <select id="el-voice" class="btn btn-sm" onchange="saveElConfig()" title="ElevenLabs Voice">
+      <option value="21m00Tcm4TlvDq8ikWAM">Rachel (Calm &amp; Clear)</option>
+      <option value="pNInz6obpgDQGcFmaJgB">Adam (Deep Narrator)</option>
+      <option value="ErXwobaYiN019PkySvjV">Antoni (Warm Teacher)</option>
+      <option value="EXAVITQu4vr4xnSDxMaL">Bella (Friendly)</option>
+      <option value="TxGEqnHWrfWFTfGW9XjX">Josh (Energetic)</option>
+      <option value="9BWtsMINqrJLrRacOk9x">Aria (Expressive)</option>
+    </select>
+    <select id="el-model" class="btn btn-sm" onchange="saveElConfig()" title="ElevenLabs Model">
+      <option value="eleven_flash_v2_5">Eleven Flash v2.5 (Fastest)</option>
+      <option value="eleven_turbo_v2_5">Eleven Turbo v2.5</option>
+      <option value="eleven_multilingual_v2">Eleven Multilingual v2</option>
+    </select>
+    <span id="el-status" class="badge">Mode: Browser Voice (Add Key for ElevenLabs)</span>
   </div>
   <div class="voice-cards">
     <button class="voice-card" onclick="playVoiceLesson(0, this)"><span class="vc-tag">Lesson 1 · Basics</span><strong>What Is a Neural Network?</strong><small>Spoken intuition</small></button>
@@ -1189,7 +1207,11 @@ advantages = (rewards - rewards.<span class='cf'>mean</span>()) / (rewards.<span
     <button class="voice-card" onclick="playVoiceLesson(4, this)"><span class="vc-tag">Lesson 5 · Modern RL</span><strong>PPO, RLHF &amp; GRPO Reasoning</strong><small>Spoken intuition</small></button>
     <button class="voice-card" onclick="playVoiceLesson(5, this)"><span class="vc-tag">Lesson 6 · Audio AI</span><strong>How AI Hears Spectrograms</strong><small>Spoken intuition</small></button>
   </div>
-  <div class="transcript-box" id="voice-transcript">Click any lesson above to hear a clear voice explanation with live transcript here.</div>
+  <div class="transcript-box" id="voice-transcript">Click any lesson above (or 🔊 Listen on any chapter) to hear a clear voice explanation with live transcript here.</div>
+  <div id="el-player-row" style="display:none;margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">
+    <audio id="el-audio" controls style="height:36px;flex:1;min-width:220px"></audio>
+    <a id="el-download" class="btn btn-sm" download="maix-lesson.mp3">⬇ Download MP3</a>
+  </div>
   <div class="lab-head" style="margin-top:18px">
     <div><strong>🎹 Live Audio Waveform &amp; Frequency Spectrum Visualizer</strong></div>
   </div>
@@ -1364,26 +1386,84 @@ function nnReset() {
   nnUpdate();
 }
 
-// Voice Narration (Web Speech API)
+// Voice Narration (ElevenLabs API + Web Speech API fallback)
 let currentSpeakBtn = null;
+let currentAudioUrl = null;
+const elKeyInput = document.getElementById('el-key');
+const elVoiceSel = document.getElementById('el-voice');
+const elModelSel = document.getElementById('el-model');
+if (elKeyInput) elKeyInput.value = localStorage.getItem('maix_el_key') || '';
+if (elVoiceSel && localStorage.getItem('maix_el_voice')) elVoiceSel.value = localStorage.getItem('maix_el_voice');
+if (elModelSel && localStorage.getItem('maix_el_model')) elModelSel.value = localStorage.getItem('maix_el_model');
+
+function updateElBadge(msg) {
+  const hasKey = !!(elKeyInput && elKeyInput.value.trim());
+  setText(document.getElementById('el-status'), msg || (hasKey ? 'Mode: ElevenLabs Neural Voice ✓' : 'Mode: Browser Voice (Add Key for ElevenLabs)'));
+}
+function saveElConfig() {
+  if (elKeyInput) localStorage.setItem('maix_el_key', elKeyInput.value.trim());
+  if (elVoiceSel) localStorage.setItem('maix_el_voice', elVoiceSel.value);
+  if (elModelSel) localStorage.setItem('maix_el_model', elModelSel.value);
+  updateElBadge();
+}
+updateElBadge();
+
 function stopSpeech() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const elAudio = document.getElementById('el-audio');
+  if (elAudio) { elAudio.pause(); elAudio.currentTime = 0; }
   if (currentSpeakBtn) {
     currentSpeakBtn.classList.remove('playing');
     currentSpeakBtn.textContent = '🔊 Listen';
     currentSpeakBtn = null;
   }
 }
-function speakText(text, btn) {
-  if (!('speechSynthesis' in window)) return;
-  const wasSame = (currentSpeakBtn === btn);
+
+async function speakText(text, btn) {
+  const wasSame = (currentSpeakBtn === btn && btn !== null);
   stopSpeech();
   if (wasSame) return;
+
+  const apiKey = elKeyInput ? elKeyInput.value.trim() : '';
+  if (btn) { currentSpeakBtn = btn; btn.classList.add('playing'); btn.textContent = '⏳ Loading...'; }
+
+  if (apiKey) {
+    try {
+      updateElBadge('Generating ElevenLabs voice...');
+      const voiceId = elVoiceSel ? elVoiceSel.value : '21m00Tcm4TlvDq8ikWAM';
+      const modelId = elModelSel ? elModelSel.value : 'eleven_flash_v2_5';
+      const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+        method: 'POST',
+        headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg' },
+        body: JSON.stringify({ text: text.slice(0, 2500), model_id: modelId, voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = URL.createObjectURL(blob);
+      const elAudio = document.getElementById('el-audio');
+      const dl = document.getElementById('el-download');
+      const row = document.getElementById('el-player-row');
+      if (elAudio && row && dl) {
+        row.style.display = 'flex';
+        elAudio.src = currentAudioUrl;
+        dl.href = currentAudioUrl;
+        elAudio.playbackRate = parseFloat(document.getElementById('voice-rate')?.value || '1.0');
+        elAudio.onended = stopSpeech;
+        await elAudio.play();
+      }
+      if (btn) btn.textContent = '⏹ Stop';
+      updateElBadge('Playing: ElevenLabs Neural Voice ✓');
+      return;
+    } catch (err) {
+      updateElBadge(`ElevenLabs fallback (${err.message}) → Browser Voice`);
+    }
+  }
+
+  if (!('speechSynthesis' in window)) { stopSpeech(); return; }
   const utter = new SpeechSynthesisUtterance(text);
   utter.rate = parseFloat(document.getElementById('voice-rate')?.value || '1.0');
   if (btn) {
-    currentSpeakBtn = btn;
-    btn.classList.add('playing');
     btn.textContent = '⏹ Stop';
     utter.onend = stopSpeech;
     utter.onerror = stopSpeech;

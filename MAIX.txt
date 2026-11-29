@@ -1297,8 +1297,25 @@ Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab
  
  
  
- 🎙️ Voice Audio Examples — Click Any Card to Hear &amp; Follow Along 
+ 🎙️ ElevenLabs + Voice Audio Studio — Click Any Lesson to Hear Uses ElevenLabs Neural Voices when an API key is provided (saved only in your browser), with instant Web Speech fallback. 
  ⏹ Stop Voice 
+ 
+ 
+ 
+ 
+ Rachel (Calm &amp; Clear) 
+ Adam (Deep Narrator) 
+ Antoni (Warm Teacher) 
+ Bella (Friendly) 
+ Josh (Energetic) 
+ Aria (Expressive) 
+ 
+ 
+ Eleven Flash v2.5 (Fastest) 
+ Eleven Turbo v2.5 
+ Eleven Multilingual v2 
+ 
+ Mode: Browser Voice (Add Key for ElevenLabs) 
  
  
  Lesson 1 · Basics What Is a Neural Network? Spoken intuition 
@@ -1308,7 +1325,11 @@ Voice &amp; Audio AI + Interactive Sound &amp; Quiz Lab
  Lesson 5 · Modern RL PPO, RLHF &amp; GRPO Reasoning Spoken intuition 
  Lesson 6 · Audio AI How AI Hears Spectrograms Spoken intuition 
  
- Click any lesson above to hear a clear voice explanation with live transcript here. 
+ Click any lesson above (or 🔊 Listen on any chapter) to hear a clear voice explanation with live transcript here. 
+ 
+ 
+ ⬇ Download MP3 
+ 
  
  🎹 Live Audio Waveform &amp; Frequency Spectrum Visualizer 
  
