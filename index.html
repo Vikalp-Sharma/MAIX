@@ -140,6 +140,7 @@ canvas{width:100%;background:var(--code-bg);border:1px solid var(--border);borde
 .notes-preview{margin-top:8px;padding:10px;background:var(--code-bg);border-radius:8px;font-size:13px;color:var(--muted);white-space:pre-wrap;}
 .back-top{position:fixed;bottom:24px;right:20px;background:var(--accent);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;box-shadow:0 4px 20px rgba(99,102,241,.45);opacity:.92;z-index:99;}
 footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px;}
+.chapter,.lab-box,.notes-box,.toc{scroll-margin-top:86px;}
 @media(min-width:1600px){
   .layout,.topbar-inner{max-width:1540px;}
   .main-col{max-width:1040px;}
@@ -147,7 +148,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
 @media(max-width:1024px){
   .layout{grid-template-columns:1fr;gap:0;}
   .menu-toggle{display:inline-flex;}
-  .sidebar{position:fixed;left:-290px;top:56px;width:270px;background:var(--bg);z-index:190;transition:left .2s;box-shadow:8px 0 30px rgba(0,0,0,.6);}
+  .sidebar{position:fixed;left:-290px;top:72px;height:calc(100vh - 72px);width:270px;background:var(--bg);z-index:210;transition:left .2s;box-shadow:8px 0 30px rgba(0,0,0,.6);}
   .sidebar.open{left:0;}
 }
 @media(max-width:700px){
@@ -170,7 +171,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
       <button class="btn btn-sm menu-toggle" onclick="toggleDrawer()">☰ Chapters</button>
       <a href="#top" class="brand">MAIX · AI Academy</a>
     </div>
-    <input type="search" id="search-input" class="search-box" placeholder="Search 56 chapters (press /)..." oninput="filterContent()">
+    <input type="search" id="search-input" class="search-box" placeholder="Search 57 chapters (press /)..." oninput="filterContent()">
     <span id="search-count" class="muted-txt"></span>
     <div class="controls">
       <div class="seg" id="mode-seg">
@@ -178,12 +179,12 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
         <button onclick="setMode('simple', this)">🐣 Simple</button>
         <button onclick="setMode('real', this)">🔬 Serious</button>
       </div>
-      <select class="btn btn-sm" onchange="setTheme(this.value)" title="Accent Theme">
+      <select id="theme-select" class="btn btn-sm" onchange="setTheme(this.value)" title="Accent Theme">
         <option value="indigo">🎨 Indigo</option>
         <option value="pink">🌸 Pink</option>
         <option value="emerald">🌿 Emerald</option>
       </select>
-      <select class="btn btn-sm" onchange="setFontSize(this.value)" title="Text Size">
+      <select id="font-select" class="btn btn-sm" onchange="setFontSize(this.value)" title="Text Size">
         <option value="sm">A-</option>
         <option value="md" selected>A</option>
         <option value="lg">A+</option>
@@ -194,7 +195,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
         <option value="1.25">1.25x</option>
       </select>
       <button class="btn btn-sm btn-ghost" onclick="stopSpeech()">⏹ Stop</button>
-      <span id="progress-label" class="muted-txt">0/56 (0%)</span>
+      <span id="progress-label" class="muted-txt">0/57 (0%)</span>
     </div>
   </div>
 </header>
@@ -244,7 +245,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
 
     <div class="toc" id="top">
       <div class="toc-top">
-        <h2>Table of Contents — 56 Chapters</h2>
+        <h2>Table of Contents — 57 Chapters</h2>
         <span class="muted-txt">Click any chapter or use 🔊 Listen on any card</span>
       </div>
       <div class="toc-grid">
@@ -1265,13 +1266,28 @@ function setFontSize(sz) {
   document.body.classList.remove('fs-sm', 'fs-lg');
   if (sz !== 'md') document.body.classList.add('fs-' + sz);
 }
+function safeLSGet(k, fallback = '') {
+  try { return localStorage.getItem(k) ?? fallback; } catch { return fallback; }
+}
+function safeLSSet(k, v) {
+  try { localStorage.setItem(k, v); } catch {}
+}
 function toggleDrawer() { document.getElementById('sidebar').classList.toggle('open'); }
 function closeDrawer() { document.getElementById('sidebar').classList.remove('open'); }
-const savedTheme = localStorage.getItem('maix_theme');
-if (savedTheme) setTheme(savedTheme);
+const savedTheme = safeLSGet('maix_theme', '');
+if (savedTheme) {
+  setTheme(savedTheme);
+  const ts = document.getElementById('theme-select');
+  if (ts) ts.value = savedTheme;
+}
 
 // Reading Progress & Done Persistence
-const doneSet = new Set(JSON.parse(localStorage.getItem('maix_done') || '[]'));
+let initialDone = [];
+try {
+  const parsed = JSON.parse(safeLSGet('maix_done', '[]'));
+  if (Array.isArray(parsed)) initialDone = parsed;
+} catch { initialDone = []; }
+const doneSet = new Set(initialDone);
 function updateProgressUI() {
   const total = document.querySelectorAll('.chapter').length;
   const pct = total ? Math.round((doneSet.size / total) * 100) : 0;
@@ -1284,7 +1300,7 @@ function updateProgressUI() {
 }
 function toggleDone(cid) {
   if (doneSet.has(cid)) doneSet.delete(cid); else doneSet.add(cid);
-  localStorage.setItem('maix_done', JSON.stringify([...doneSet]));
+  safeLSSet('maix_done', JSON.stringify([...doneSet]));
   updateProgressUI();
 }
 window.addEventListener('scroll', () => {
@@ -1328,10 +1344,10 @@ function setCategory(cat, btn) {
 const notesInput = document.getElementById('study-notes');
 const notesPreview = document.getElementById('notes-preview');
 if (notesInput && notesPreview) {
-  notesInput.value = localStorage.getItem('maix_notes') || '';
+  notesInput.value = safeLSGet('maix_notes', '');
   setText(notesPreview, notesInput.value || 'Your saved notes appear safely here.');
   notesInput.addEventListener('input', () => {
-    localStorage.setItem('maix_notes', notesInput.value);
+    safeLSSet('maix_notes', notesInput.value);
     setText(notesPreview, notesInput.value || 'Your saved notes appear safely here.');
   });
 }
@@ -1348,10 +1364,18 @@ document.querySelectorAll('pre').forEach(pre => {
   const btn = document.createElement('button');
   btn.className = 'copy-btn';
   btn.textContent = 'Copy';
-  btn.onclick = () => {
+  btn.onclick = async () => {
     const code = pre.querySelector('code')?.innerText || pre.innerText;
-    navigator.clipboard?.writeText(code);
-    btn.textContent = 'Copied!';
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied!';
+      } else {
+        throw new Error('no-clipboard');
+      }
+    } catch {
+      btn.textContent = 'Select & Copy';
+    }
     setTimeout(() => btn.textContent = 'Copy', 1400);
   };
   pre.appendChild(btn);
@@ -1408,10 +1432,17 @@ function saveElConfig() {
 }
 updateElBadge();
 
+let currentUtterance = null;
 function stopSpeech() {
+  if (currentUtterance) {
+    currentUtterance.onend = null;
+    currentUtterance.onerror = null;
+    currentUtterance = null;
+  }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const elAudio = document.getElementById('el-audio');
   if (elAudio) { elAudio.pause(); elAudio.currentTime = 0; }
+  document.querySelectorAll('.voice-card.active').forEach(c => c.classList.remove('active'));
   if (currentSpeakBtn) {
     currentSpeakBtn.classList.remove('playing');
     currentSpeakBtn.textContent = '🔊 Listen';
@@ -1462,12 +1493,11 @@ async function speakText(text, btn) {
 
   if (!('speechSynthesis' in window)) { stopSpeech(); return; }
   const utter = new SpeechSynthesisUtterance(text);
+  currentUtterance = utter;
   utter.rate = parseFloat(document.getElementById('voice-rate')?.value || '1.0');
-  if (btn) {
-    btn.textContent = '⏹ Stop';
-    utter.onend = stopSpeech;
-    utter.onerror = stopSpeech;
-  }
+  if (btn) btn.textContent = '⏹ Stop';
+  utter.onend = () => { if (currentUtterance === utter) stopSpeech(); };
+  utter.onerror = () => { if (currentUtterance === utter) stopSpeech(); };
   window.speechSynthesis.speak(utter);
 }
 function speakChapter(cid, btn) {
@@ -1496,6 +1526,7 @@ function playVoiceLesson(idx, card) {
 
 // Web Audio API Sound & Dual Spectrum + Waveform Visualizer
 let audioCtx = null;
+let waveRafId = null;
 function getAudioCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1504,12 +1535,13 @@ function getAudioCtx() {
 function drawWave(analyser) {
   const canvas = document.getElementById('audio-canvas');
   if (!canvas) return;
+  if (waveRafId) { cancelAnimationFrame(waveRafId); waveRafId = null; }
   const ctx = canvas.getContext('2d');
   const timeBuf = new Uint8Array(analyser.frequencyBinCount);
   const freqBuf = new Uint8Array(analyser.frequencyBinCount);
   let frames = 0;
   function render() {
-    if (frames++ > 90) return;
+    if (frames++ > 90) { waveRafId = null; return; }
     analyser.getByteTimeDomainData(timeBuf);
     analyser.getByteFrequencyData(freqBuf);
     ctx.fillStyle = '#06080f';
@@ -1530,37 +1562,43 @@ function drawWave(analyser) {
       if (i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * slice, y);
     }
     ctx.stroke();
-    requestAnimationFrame(render);
+    waveRafId = requestAnimationFrame(render);
   }
   render();
 }
 function playTone(freq, type, label) {
-  const ctx = getAudioCtx();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const analyser = ctx.createAnalyser();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, ctx.currentTime);
-  gain.gain.setValueAtTime(0.18, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-  osc.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
-  osc.start(); osc.stop(ctx.currentTime + 0.7);
-  setText(document.getElementById('audio-status'), 'Playing: ' + label);
-  drawWave(analyser);
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const analyser = ctx.createAnalyser();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+    osc.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.7);
+    setText(document.getElementById('audio-status'), 'Playing: ' + label);
+    drawWave(analyser);
+  } catch (e) {
+    setText(document.getElementById('audio-status'), 'Web Audio unavailable');
+  }
 }
 function playRewardChime(positive) {
-  const ctx = getAudioCtx();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const analyser = ctx.createAnalyser();
-  osc.type = positive ? 'sine' : 'sawtooth';
-  osc.frequency.setValueAtTime(positive ? 523.25 : 140, ctx.currentTime);
-  if (positive) osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.25);
-  gain.gain.setValueAtTime(0.15, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-  osc.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
-  osc.start(); osc.stop(ctx.currentTime + 0.35);
-  drawWave(analyser);
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const analyser = ctx.createAnalyser();
+    osc.type = positive ? 'sine' : 'sawtooth';
+    osc.frequency.setValueAtTime(positive ? 523.25 : 140, ctx.currentTime);
+    if (positive) osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain); gain.connect(analyser); analyser.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.35);
+    drawWave(analyser);
+  } catch {}
 }
 
 // Interactive 5x5 RL Q-Learning Studio
@@ -1623,10 +1661,13 @@ function rlStep(silent = false) {
   }
 }
 function rlTrainFast(episodes) {
+  if (rlTimer) { clearInterval(rlTimer); rlTimer = null; setText(document.getElementById('rl-play-btn'), '▶ Auto Train'); }
+  const startEp = rlEp;
   const target = rlEp + episodes;
   let guard = 0;
   while (rlEp < target && guard++ < episodes * 80) rlStep(true);
-  rlRender(`Trained ${episodes} episodes! Heatmap shows learned Q-values.`);
+  const doneEps = rlEp - startEp;
+  rlRender(`Trained ${doneEps} episodes! Heatmap shows learned Q-values.`);
 }
 function rlTogglePlay() {
   const btn = document.getElementById('rl-play-btn');
@@ -1665,20 +1706,24 @@ function rlRender(thought) {
   setText(document.getElementById('rl-ep'), rlEp);
   setText(document.getElementById('rl-rew'), rlRew.toFixed(1));
   setText(document.getElementById('rl-eps-val'), rlEps.toFixed(2));
+  const slEps = document.getElementById('sl-eps');
+  if (slEps) { slEps.value = rlEps.toFixed(2); setText(document.getElementById('lbl-eps'), rlEps.toFixed(2)); }
   const rate = rlEp ? Math.round((rlWins / rlEp) * 100) : 0;
   setText(document.getElementById('rl-wins'), `${rlWins} (${rate}%)`);
   if (thought) setText(document.getElementById('rl-thought'), thought);
   const chart = document.getElementById('rl-chart');
-  if (chart && rlHistory.length > 1) {
+  if (chart) {
     const cx = chart.getContext('2d');
     cx.fillStyle = '#06080f'; cx.fillRect(0,0,chart.width,chart.height);
-    cx.strokeStyle = '#10b981'; cx.lineWidth = 2; cx.beginPath();
-    rlHistory.forEach((v, i) => {
-      const x = (i / (rlHistory.length - 1)) * chart.width;
-      const y = chart.height - ((Math.min(12, Math.max(-10, v)) + 10) / 22) * chart.height;
-      if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
-    });
-    cx.stroke();
+    if (rlHistory.length > 1) {
+      cx.strokeStyle = '#10b981'; cx.lineWidth = 2; cx.beginPath();
+      rlHistory.forEach((v, i) => {
+        const x = (i / (rlHistory.length - 1)) * chart.width;
+        const y = chart.height - ((Math.min(12, Math.max(-10, v)) + 10) / 22) * chart.height;
+        if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+      });
+      cx.stroke();
+    }
   }
 }
 
@@ -1705,9 +1750,10 @@ function initQuiz() {
       btn.onclick = () => {
         if (quizAnswered.has(qi)) return;
         quizAnswered.add(qi);
-        if (oi === item.ans) { btn.classList.add('ok'); quizScore++; playRewardChime(true); }
-        else { btn.classList.add('bad'); opts.children[item.ans].classList.add('ok'); playRewardChime(false); }
+        if (oi === item.ans) { btn.classList.add('ok'); quizScore++; }
+        else { btn.classList.add('bad'); opts.children[item.ans].classList.add('ok'); }
         setText(document.getElementById('quiz-score'), `Score: ${quizScore} / ${QUIZ.length}`);
+        playRewardChime(oi === item.ans);
       };
       opts.appendChild(btn);
     });
